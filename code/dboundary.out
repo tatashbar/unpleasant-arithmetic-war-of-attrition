@@ -1,0 +1,5 @@
+draws with sign OK at delta=0: 234  sign flips before (P+) bound: 66
+delta_crit: min 0.0222  q10 0.0272  median 0.0466
+delta_crit/rho: min 0.147  q10 0.224  median 0.417
+regimes at flip: {'TM': 19, 'TFa': 47}
+no flip up to dmax: n= 168  min dmax/rho among them 0.296

@@ -1,0 +1,10 @@
+S=0.02 formula thresholds: P 4.0440 (limit 4.0115)  E 10.0411 (limit 9.9777)
+P below S=0.020 B=3.9632 reg=TM  dPM/dr=+2.2889e-06 (+2.2893e-06)  dEPi/dr=+1.7039e-04 (+1.7040e-04) regs TM TM
+P above S=0.020 B=4.1249 reg=TM  dPM/dr=-2.2582e-06 (-2.2582e-06)  dEPi/dr=+1.6352e-04 (+1.6354e-04) regs TM TM
+E below S=0.020 B=9.8403 reg=TM  dPM/dr=-9.4751e-05 (-9.4761e-05)  dEPi/dr=+3.2503e-06 (+3.2509e-06) regs TM TM
+E above S=0.020 B=10.2420 reg=TM  dPM/dr=-9.8191e-05 (-9.8201e-05)  dEPi/dr=-3.1504e-06 (-3.1505e-06) regs TM TM
+S=0.46 formula thresholds: P 4.5456 (limit 4.4983)  E 9.7500 (limit 9.6632)
+P below S=0.460 B=4.4547 reg=TM  dPM/dr=+6.0391e-05 (+6.0403e-05)  dEPi/dr=+2.4634e-03 (+2.4637e-03) regs TM TM
+P above S=0.460 B=4.6365 reg=TM  dPM/dr=-5.8862e-05 (-5.8862e-05)  dEPi/dr=+2.3186e-03 (+2.3188e-03) regs TM TM
+E below S=0.460 B=9.5550 reg=TM  dPM/dr=-1.8455e-03 (-1.8457e-03)  dEPi/dr=+5.0560e-05 (+5.0570e-05) regs TM TM
+E above S=0.460 B=9.9450 reg=TM  dPM/dr=-1.9215e-03 (-1.9216e-03)  dEPi/dr=-4.8851e-05 (-4.8851e-05) regs TM TM

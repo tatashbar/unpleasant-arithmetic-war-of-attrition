@@ -1,0 +1,3 @@
+bound checks: TM 300 violations 0 | TFa 177 violations 0
+signs in theorem range: 171 failures 0  max delta 0.135
+signs outside range (same hypotheses otherwise): 65 failures 0

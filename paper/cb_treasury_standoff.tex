@@ -1,0 +1,965 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Unpleasant Arithmetic as a War of Attrition: When Does a Tighter Mandate Raise Expected Inflation?},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.25}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\labelitemi}{$\bullet$}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{condition}{Condition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\bb}{\bar b}
+\newcommand{\Tb}{\bar T}
+\newcommand{\rb}{\bar r}
+\newcommand{\EPi}{\E\Pi}
+\newcommand{\PM}{P_M}
+\newcommand{\bAG}[1]{b_{#1}^{AG}}
+\newcommand{\tAG}[1]{t_{#1}^{AG}}
+\newcommand{\ThE}{\Theta_E}
+
+\title{Unpleasant Arithmetic as a War of Attrition:\\ When Does a Tighter Mandate Raise Expected Inflation?}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 9 December 2026}
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent
+A central bank holds the real rate above neutral while a treasury runs deficits, and debt grows toward a fiscal limit at which the central bank must monetize. Each side may be a committed type, and the rational types play a war of attrition whose stakes move with the debt and whose end is a deadline. We show that the game has a unique equilibrium outcome except at a knife-edge tie, that under a standard support restriction on beliefs the policy rate cannot serve as a signal, so that comparative statics in the rate are statics in a mandate fixed before the standoff, and that in debt space a hike does exactly one thing in the undiscounted benchmark: it raises the central bank's own cost of waiting per unit of debt. Three results follow. First, in the benchmark, when the binding constraint is reputational, a tighter mandate raises both expected inflation and the probability that the central bank yields (in one of the two reputational regimes under a condition on the debt range); when the binding constraint is the treasury's option to wait for the fiscal limit, tightening helps; so, when that option binds at low rates, expected inflation is U-shaped in the mandate, and the inflation-minimizing mandate solves one explicit equation that does not involve the central bank's reputation. Second, with discounting the sign turns on whether each side's flow cost of fighting covers its own gain from delay. When both do, we prove the backfire result on explicit debt ranges (one inequality in three bounded variables is checked by floating-point branch and bound). Computed examples show that the treasury's condition cannot be dropped, and that the central bank's condition is needed when the central bank is the side expected to concede; when the treasury is, we prove that it is not needed. Third, we locate where the backfire stops. Without discounting and without the benchmark channel, when the treasury pays a flow cost and is the side expected to concede, a tighter mandate raises the probability that the central bank yields in every standoff in which it would concede before debt reaches $4$ times its initial level, and raises expected inflation in every standoff in which it would concede before debt reaches $\Theta_E\in(9.66,\,9.6631575]$ times its initial level; both constants are sharp. The second constant is proved with computer-assisted interval arithmetic.
+\end{abstract}
+
+\noindent\textbf{Keywords:} monetary and fiscal interaction; war of attrition; reputation; unpleasant monetarist arithmetic; fiscal limit; central bank mandate; computer-assisted proof.
+
+\noindent\textbf{JEL codes:} E52, E58, E62, E63, C73, D82.
+
+\section{Introduction}
+
+When a central bank raises its policy rate against a treasury that runs deficits, does it lower inflation? The unpleasant arithmetic of \hyperlink{cite.sargentwallace1981}{Sargent and Wallace} (\hyperlink{cite.sargentwallace1981}{1981}) says that a tight central bank facing an unyielding treasury only postpones inflation: debt grows faster, and when it reaches the limit of what the public will hold, the central bank must monetize more. Whether tightening helps then depends on who gives in first. If the treasury is expected to consolidate, a tight mandate can make it do so sooner. If the central bank is expected to yield, tightening only raises the debt at which it yields.
+
+This paper studies that question as a war of attrition with private types, in the tradition of \hyperlink{cite.abreugul2000}{Abreu and Gul} (\hyperlink{cite.abreugul2000}{2000}). A central bank (M) holds a real rate $r$ above neutral, and a treasury (F) runs a primary deficit. Each side may be a committed type: a hawk that never yields before the fiscal limit, or a dove that never consolidates. Otherwise each is rational and chooses when to give in. Debt grows during the standoff at a speed the central bank's own rate controls, and when it reaches the fiscal limit $\bb$ the central bank is forced to yield. Two features make the game different from standard wars of attrition. The stakes move with the state: the treasury's cost of consolidating and the inflation the central bank must create both grow with debt. And there is a deadline, at which the treasury's option to simply wait becomes valuable.
+
+\paragraph{Equilibrium and the mandate.} The game has a unique equilibrium outcome, except at a knife-edge tie (Theorem~\ref{thm:A}), with four regimes. In two of them the binding constraint is reputational: one side's reputation for intransigence would complete first, and the other side concedes with an atom at the start. In the third the treasury's waiting option binds: the treasury stops conceding at a hold point $b_H$ and waits for the fiscal limit. In the fourth the central bank yields at once. Under a standard support restriction on beliefs the rate cannot serve as a signal (Proposition~\ref{prop:R}): any rate other than the committed hawk's reveals rationality and leads to an immediate yield. So the rate is effectively a mandate set before the standoff, and comparative statics in $r$ are statics in that mandate. In debt space, and without flow costs or discounting, a hike does exactly one thing: it raises the central bank's cost of waiting per unit of debt (Theorem~\ref{thm:B}).
+
+\paragraph{Backfire and the U-shape.} In the benchmark, a tighter mandate raises both expected cumulative inflation $\EPi$ and the probability $P_M$ that the central bank yields when the binding constraint is reputational (Theorem~\ref{thm:C1}; in one of the two reputational regimes the proof needs a condition on the debt range, and the sign held in every computed case without it), and lowers both when the treasury's waiting option binds (Theorem~\ref{thm:C2}). So, when the waiting option binds at low rates, $\EPi$ is U-shaped in the mandate, and its minimizer $r^\dagger$, the inflation-minimizing mandate, is the root of one explicit equation (Theorem~\ref{thm:D1}). The equation does not involve the central bank's reputation, and it gives signed comparative statics: longer maturity lowers $r^\dagger$, and more foreign holding of the debt raises it.
+
+\paragraph{Discounting.} With discounting, the sign is decided by a race between each side's flow cost of fighting and its gain from delay. A hike speeds up calendar time per unit of debt, which scales down both. If the treasury's delay gain exceeds its flow cost, a hike makes the central bank concede faster per unit of debt, and the backfire result can fail (Proposition~\ref{prop:N}). If each side's flow cost covers its own delay gain, the backfire result holds on explicit, primitive-checkable debt ranges (Theorem~\ref{thm:Cd}). The treasury's condition cannot be dropped: Proposition~\ref{prop:N2} gives computed examples in TFa and in TM that satisfy every other hypothesis of Theorem~\ref{thm:Cd}. The central bank's condition is needed only when the central bank is the side expected to concede: when the treasury is (regime TM), no condition on the central bank is required (Theorem~\ref{thm:T}), and when the central bank is (regime TFa), dropping it can reverse the sign of $d\EPi/dr$ (Proposition~\ref{prop:Nprime}).
+
+\paragraph{Where the backfire stops.} The most surprising finding concerns long standoffs. Even without discounting or the benchmark channel ($\mu=0$), if the treasury pays any flow cost of delay and its prior reputation is small ($z_F<x(b_0)^2$), both signs fail in standoffs that last long enough (Proposition~\ref{prop:Einf}). The reason is a second channel: a hike also rescales calendar time, which slows the central bank's concessions per unit of debt. We locate exactly where the backfire stops. In the model without discounting and without the benchmark channel ($\delta=\mu=0$), when the treasury pays a flow cost ($c_F>0$) and is the side expected to concede (regime TM), a tighter mandate raises $P_M$ in every standoff in which the central bank would concede before debt reaches $4b_0$, and the constant $4$ cannot be improved (Theorem~\ref{thm:four}). It raises $\EPi$ in every standoff in which the central bank would concede before debt reaches $\ThE b_0$, with $\ThE\in(9.66,\,9.6631575]$, and that constant cannot be improved either (Theorem~\ref{thm:E}). The proof of the second constant is computer-assisted: it combines a covariance inequality proved by interval arithmetic near the worst case, three short lemmas that remove the covariance and dispose of large flow costs and large hold shares, interval certificates on the compact remainder, with large deficits handled in a compactified chart, and a hand proof for surpluses close to the debt.
+
+\paragraph{What we do not claim.} The model is stylized: one fiscal limit, linear flow costs, a quadratic inflation loss, and inflation that is zero during the standoff. The thresholds with the benchmark channel active ($\mu>0$) are conjectured with strong numerical evidence but not proved (Conjecture~\ref{conj:Theta}). The general case with both flow costs and discounting is proved on explicit ranges, not globally.
+
+\section{Related literature}
+
+\paragraph{Monetary--fiscal games.} \hyperlink{cite.sargentwallace1981}{Sargent and Wallace} (\hyperlink{cite.sargentwallace1981}{1981}) pose the question, and \hyperlink{cite.sargent1986reagan}{Sargent} (\hyperlink{cite.sargent1986reagan}{1986}) describes the standoff in words, as a game of chicken that he attributes to Neil Wallace: while it lasts, deficits are large, real rates are high and debt grows, and if the fiscal side does not give in, the central bank is forced to monetize. Reputational models of monetary policy go back to \hyperlink{cite.backusdriffill1985}{Backus and Driffill} (\hyperlink{cite.backusdriffill1985}{1985}) and \hyperlink{cite.barro1986}{Barro} (\hyperlink{cite.barro1986}{1986}). \hyperlink{cite.tabellini1986}{Tabellini} (\hyperlink{cite.tabellini1986}{1986}) studies a dynamic game between the two authorities under complete information, with public debt as the state. In \hyperlink{cite.tabellini1987}{Tabellini} (\hyperlink{cite.tabellini1987}{1987}) the treasury does not know the central bank's preferences, the central bank builds a reputation for not monetizing, and debt follows the government budget constraint. \hyperlink{cite.loewy1988}{Loewy} (\hyperlink{cite.loewy1988}{1988}) makes the private information two-sided, in a repeated game without a budget constraint. \hyperlink{cite.barnett2001}{Barnett} (\hyperlink{cite.barnett2001}{2001}) models the conflict as a game of chicken with an uncertain outcome, and \hyperlink{cite.alesinatabellini1987}{Alesina and Tabellini} (\hyperlink{cite.alesinatabellini1987}{1987}) and \hyperlink{cite.dixitlambertini2003}{Dixit and Lambertini} (\hyperlink{cite.dixitlambertini2003}{2003}) study rules, commitment and leadership when the two policies are not coordinated. We did not find in these papers a war of attrition with committed types on both sides, a fiscal-limit deadline, a maturity structure or a distinction between holders of the debt, or a result on the sign of the effect of the policy rate. \hyperlink{cite.alesinadrazen1991}{Alesina and Drazen} (\hyperlink{cite.alesinadrazen1991}{1991}) model delayed stabilization as a war of attrition between fiscal groups. \hyperlink{cite.hls2014}{Hughes~Hallett et~al.} (\hyperlink{cite.hls2014}{2014}) and \hyperlink{cite.lns2015}{Libich et~al.} (\hyperlink{cite.lns2015}{2015}) study monetary--fiscal interaction with timing and degrees of commitment, the second as a game of chicken with incomplete information, without a private-type war of attrition. \hyperlink{cite.bmp2024}{Barth{\'e}lemy et~al.} (\hyperlink{cite.bmp2024}{2024}) and \hyperlink{cite.barthelemyplantin}{Barth{\'e}lemy and Plantin} (\hyperlink{cite.barthelemyplantin}{2019}) study a perfect-foresight game of chicken between the two authorities, the first with one-period debt, and \hyperlink{cite.camousmatveev}{Camous and Matveev} (\hyperlink{cite.camousmatveev}{2023}) a complete-information credibility game. \hyperlink{cite.desinopoli2025}{De~Sinopoli et~al.} (\hyperlink{cite.desinopoli2025}{2025}) return to the question of \hyperlink{cite.sargentwallace1981}{Sargent and Wallace} (\hyperlink{cite.sargentwallace1981}{1981}); their abstract, which is all we have read of that paper, states that discipline can be mutual when the interaction between the two authorities is repeated and the equilibrium concept takes full account of the rationality of both.
+
+\paragraph{Wars of attrition and reputational bargaining.} The equilibrium analysis builds on \hyperlink{cite.hww1988}{Hendricks et~al.} (\hyperlink{cite.hww1988}{1988}) and on the reputational bargaining of \hyperlink{cite.abreugul2000}{Abreu and Gul} (\hyperlink{cite.abreugul2000}{2000}) and \hyperlink{cite.kambe1999}{Kambe} (\hyperlink{cite.kambe1999}{1999}). \hyperlink{cite.comptejehiel2002}{Compte and Jehiel} (\hyperlink{cite.comptejehiel2002}{2002}) add outside options and \hyperlink{cite.fanning2016}{Fanning} (\hyperlink{cite.fanning2016}{2016}) deadlines; in these papers the stakes are stationary. \hyperlink{cite.gieczewski2025}{Gieczewski} (\hyperlink{cite.gieczewski2025}{2025}) studies wars of attrition with an evolving state and complete information, in which flow costs move but prizes are fixed. In \hyperlink{cite.alesinadrazen1991}{Alesina and Drazen} (\hyperlink{cite.alesinadrazen1991}{1991}) debt also grows during the war of attrition and raises both the cost of waiting and the burden of the group that concedes; the private types there are costs of waiting, not committed types, and there is no deadline. Here the prizes move with the debt, the types are committed types, there is a deadline, and the treasury's outside option, waiting for the fiscal limit, gains value as the deadline approaches.
+
+\paragraph{Fiscal limits and the fiscal theory.} The fiscal-limit deadline and the post-yield price path come from the fiscal theory and the literature on regimes (\hyperlink{cite.leeper1991}{Leeper}, \hyperlink{cite.leeper1991}{1991}; \hyperlink{cite.dlw2011}{Davig et~al.}, \hyperlink{cite.dlw2011}{2011}; \hyperlink{cite.sims2011}{Sims}, \hyperlink{cite.sims2011}{2011}; \hyperlink{cite.bassettosargent2020}{Bassetto and Sargent}, \hyperlink{cite.bassettosargent2020}{2020}; \hyperlink{cite.bianchimelosi2022}{Bianchi and Melosi}, \hyperlink{cite.bianchimelosi2022}{2022}; \hyperlink{cite.bfm2023}{Bianchi et~al.}, \hyperlink{cite.bfm2023}{2023}; \hyperlink{cite.cochrane2023}{Cochrane}, \hyperlink{cite.cochrane2023}{2023}); the fiscal limit at which monetary policy accommodates is that of \hyperlink{cite.dlw2011}{Davig et~al.} (\hyperlink{cite.dlw2011}{2011}). \hyperlink{cite.bianchimelosi2019}{Bianchi and Melosi} (\hyperlink{cite.bianchimelosi2019}{2019}) show in a model with regime changes that a conflict between a hawkish central bank and a treasury that does not adjust leads to higher inflation and further accumulation of debt; the present paper studies that conflict as a game with private types. In \hyperlink{cite.corsettimackowiak2024}{Corsetti and Ma{\'c}kowiak} (\hyperlink{cite.corsettimackowiak2024}{2024}) a central bank keeps prices stable while a fiscal imbalance may be corrected later with some probability, and if the correction does not come the price level jumps later, possibly by a large amount; the correction there is a random event, whereas here it is the decision of a player. Geometric maturity, used in Lemma~\ref{lem:0}, follows \hyperlink{cite.cochrane2023}{Cochrane} (\hyperlink{cite.cochrane2023}{2023}). The strategic foundation of the post-yield fiscal-theory path is in \hyperlink{cite.bassetto2002}{Bassetto} (\hyperlink{cite.bassetto2002}{2002}); the present paper adds the strategic stage before it.
+
+\paragraph{Validated numerics.} The computer-assisted steps for the constants in Section~\ref{sec:long} use interval arithmetic (\hyperlink{cite.moore1979}{Moore}, \hyperlink{cite.moore1979}{1979}; \hyperlink{cite.tucker2011}{Tucker}, \hyperlink{cite.tucker2011}{2011}) with rounding bounds for floating sums from \hyperlink{cite.higham2002}{Higham} (\hyperlink{cite.higham2002}{2002}). The one exception elsewhere is Lemma~\ref{lem:L}, behind the debt ranges of Theorem~\ref{thm:T}, which is checked by branch and bound in floating point with monotone corner bounds and a margin of $10^{-3}$, far above rounding error.
+
+\section{Model}\label{sec:model}
+
+\subsection{State and players}
+Time is continuous, $t\ge0$, and all quantities are ratios to GDP, which grows at trend $g$. During the standoff:
+\begin{itemize}[leftmargin=*]
+\item the central bank holds the real rate $r>\rb\ge g$, and inflation is zero;
+\item the treasury runs the primary deficit $d\ge0$;
+\item debt follows $\dot b=\rho b+d$, with $\rho=r-g>0$ and $b(0)=b_0$.
+\end{itemize}
+Write $D(b)=\rho b+d$ for the drift of debt. $S\in(0,b_0)$ is the present value of the treasury's surpluses after the central bank yields. The fiscal limit $\bb>b_0$ is reached at $\Tb(r)=\rho^{-1}\ln[(\rho\bb+d)/(\rho b_0+d)]$; if neither side has given in by then, the central bank is forced to yield at $\Tb$.
+
+\paragraph{Types and timing.} At stage 0 the central bank publicly sets $r\in(\rb,r_{\max}]$. With prior probability $z_M\in(0,1)$ it is a committed hawk, which sets its own rate $r_c$ and never yields before $\Tb$. At stage 1 the war of attrition starts. With prior probability $z_F\in(0,1)$ the treasury is a committed dove, which never consolidates. Rational types choose when to give in, and the standoff ends at $\tau=\min(\tau_M,\tau_F,\Tb)$.
+
+\paragraph{Payoffs.} Both rational types discount at rate $\delta\ge0$.
+\begin{itemize}[leftmargin=*]
+\item The treasury pays a flow cost $c_F\ge0$ during the standoff. If it consolidates at $t$, its terminal loss is $\psi(b(t)-S)$, $\psi>0$. If the central bank yields at $t$, its terminal loss is $h(b(t)-S)$, with $h\in[0,\psi)$. Here $h$ is the treasury's weight on the inflation tax borne by domestic holders; if the domestic share is $s_D$ and that weight is one, $h=s_D$, and foreign holders bear the rest.
+\item The central bank pays a flow cost $m(r)$ during the standoff, with $m$ nondecreasing, $m(\rb)=0$, and in the benchmark $m=\mu(r-\rb)$. If it yields at $t$, its terminal loss is $\kappa_\omega x(b(t))^2$, with $x(b)=1-S/b$, the share of the real value of the debt that inflation must remove. If the treasury consolidates, the central bank has no terminal loss.
+\end{itemize}
+
+\subsection{Maturity and post-yield inflation}
+Nominal debt decays geometrically at rate $\omega$ (mean maturity $1/\omega$). Let $\omega'=\omega+\rb-g$ and assume $\omega'>\delta$.
+
+\begin{lemma}\label{lem:0}
+Suppose the central bank must remove the share $x$ of the real value of the debt, to first order $\int_0^\infty e^{-\omega's}\pi(s)\,ds=x$, at minimum discounted loss $\kappa\int_0^\infty e^{-\delta s}\pi(s)^2ds$, with weight $\kappa>0$. Then $\pi(s)=x(2\omega'-\delta)e^{-(\omega'-\delta)s}$, the loss is $\kappa_\omega x^2$ with $\kappa_\omega=\kappa(2\omega'-\delta)$, and cumulative inflation is $\Pi(b)=x(b)(2\omega'-\delta)/(\omega'-\delta)$.
+\end{lemma}
+\begin{proof}
+It suffices to take $\kappa=1$. The first-order condition is $2e^{-\delta s}\pi(s)=\lambda e^{-\omega's}$, so $\pi(s)=(\lambda/2)e^{-(\omega'-\delta)s}$. The constraint gives $\lambda/2=x(2\omega'-\delta)$. Then $\int e^{-\delta s}\pi^2=x^2(2\omega'-\delta)$ and $\int\pi=x(2\omega'-\delta)/(\omega'-\delta)$.
+\end{proof}
+
+So longer maturity (smaller $\omega$) makes yielding cheaper for the central bank, and with $\delta>0$ it also raises cumulative inflation. When the central bank yields, the price path is the fiscal-theory path for the surplus $S$, smoothed as in the lemma.
+
+\subsection{Equilibrium concept}
+The equilibrium concept is perfect Bayesian equilibrium, with strategies written as distributions of the time of giving in, as in \hyperlink{cite.abreugul2000}{Abreu and Gul} (\hyperlink{cite.abreugul2000}{2000}). A strategy for side $i$ is a distribution $G_i$ on $[0,\Tb]\cup\{\infty\}$ of the unconditional time at which $i$ gives in, mixing over rational and committed types; $\infty$ means never before $\Tb$. If both sides give in at the same instant, the central bank is deemed to have yielded with probability $\alpha\in(0,1)$.
+
+\begin{assumption}[support restriction]\label{ass:B}
+At every information set, on or off the path, beliefs put probability zero on a committed type at an action that type never takes. After any rate $r\neq r_c$ the treasury assigns probability zero to the committed hawk; after any consolidation the central bank assigns probability zero to the committed dove.
+\end{assumption}
+This is the restriction of \hyperlink{cite.abreugul2000}{Abreu and Gul} (\hyperlink{cite.abreugul2000}{2000}) and \hyperlink{cite.kambe1999}{Kambe} (\hyperlink{cite.kambe1999}{1999}): a player who takes an action that no committed type takes is known to be rational.
+
+\paragraph{Outcomes.} The objects of interest are the expected cumulative inflation $\EPi(r)=\E[\Pi(b(\tau))\mathbf 1\{M\text{ yields}\}]$, the probability $P_M(r)$ that the central bank yields, and its complement $P_F=1-P_M$.
+
+\begin{condition}[$P^+$]\label{cond:P}
+On $[b_0,\bb]$: (i) $c_F+\psi(D-\delta(b-S))>0$; (ii) $m(r)+\kappa_\omega x(2SD/b^2-\delta x)>0$; (iii) $D\ge\delta(b-S)$.
+\end{condition}
+Sufficient conditions are $r\ge g+\delta$ and $\bb\le S(1+2\rho/\delta)$. Items (i) and (ii) say that giving in later is strictly worse for each side, other things equal: with $\ell_F(t)=c_F(1-e^{-\delta t})/\delta+e^{-\delta t}\psi(b(t)-S)$ and $\ell_M(t)=\int_0^te^{-\delta s}m\,ds+e^{-\delta t}\kappa_\omega x(b(t))^2$ the losses from giving in at $t$ if the other side has not, $\ell_F'$ and $\ell_M'$ are $e^{-\delta t}$ times the two numerators. Item (iii) is used once, to show that an earlier yield by the central bank is weakly better for the treasury than a later one. In the benchmark $\delta=0$ it is automatic.
+
+\section{Equilibrium}\label{sec:eq}
+
+\subsection{Hazards, clocks and the hold point}
+If both rational types are active at $t$, each must be indifferent between giving in now and waiting. This pins down the hazard at which each side must give in to keep the other indifferent:
+\begin{equation}\label{eq:haz}
+\lambda_M=\frac{c_F+\psi(D-\delta(b-S))}{(\psi-h)(b-S)},\qquad
+\lambda_F=\frac{m(r)+\kappa_\omega x(2SD/b^2-\delta x)}{\kappa_\omega x^2}.
+\end{equation}
+Let $\Lambda_M,\Lambda_F$ be their integrals from $0$, and let $\tAG M$, $\tAG F$ solve $\Lambda_M=-\ln z_M$ and $\Lambda_F=-\ln z_F$: the times at which each side's reputation would complete if the other conceded at its hazard. The treasury's waiting option is measured by
+\[
+\varphi(t)=\psi(b(t)-S)-e^{-\delta(\Tb-t)}h(\bb-S)-c_F\,\frac{1-e^{-\delta(\Tb-t)}}{\delta},
+\]
+its loss from consolidating at $t$ minus its loss from holding to $\Tb$ when the central bank never yields first (for $\delta=0$ the last term is $c_F(\Tb-t)$). Let $t_H$ be the first zero of $\varphi$, or $0$ if $\varphi(0)\ge0$, and $t^*=\min(\tAG M,\tAG F,t_H)$. Write $\bAG M,\bAG F,b_H$ for the debt at these times. In the benchmark $c_F=\delta=0$, $b_H=S+h(\bb-S)/\psi$.
+
+\begin{theorem}[equilibrium]\label{thm:A}
+Assume ($P^+$), $\psi>h$, $b_0>S$ and $z_M,z_F\in(0,1)$, and fix $r$. The war of attrition has an equilibrium. Every equilibrium has the same outcome, except at a tie $\tAG M=t_H<\tAG F$, and on $(0,t^*)$ both rational types give in at the hazards \eqref{eq:haz}. At $0$ there is one atom:
+\begin{itemize}[leftmargin=*]
+\item \textbf{TM} ($t^*=\tAG M$): the treasury concedes at $0$ with an atom of size $1-z_Fe^{\Lambda_F(t^*)}$;
+\item \textbf{TFa} ($t^*=\tAG F\le t_H$): the central bank concedes at $0$ with an atom of size $1-z_Me^{\Lambda_M(t^*)}$;
+\item \textbf{TF} ($t^*=t_H>0$): the central bank concedes at $0$ with an atom of size $1-z_Me^{\Lambda_M(t_H)}$, and the rational treasury left at $t_H$ holds until $\Tb$;
+\item \textbf{TF0} ($t_H=0$): the rational central bank yields at once.
+\end{itemize}
+At a tie $\tAG M=t_H<\tAG F$ the outcomes are exactly those indexed by a treasury atom $A_F\in[0,1-z_Fe^{\Lambda_F(t_H)}]$; the limit from the TF side is $A_F=0$ and from the TM side the upper end.
+\end{theorem}
+
+The proof (Appendix~\ref{app:A}) follows \hyperlink{cite.hww1988}{Hendricks et~al.} (\hyperlink{cite.hww1988}{1988}) and \hyperlink{cite.abreugul2000}{Abreu and Gul} (\hyperlink{cite.abreugul2000}{2000}) for the standard steps: no common atom, no atoms after $0$, no gaps, and indifference pinning the hazards. Two steps are new. The central bank must be exhausted when the war ends, and the treasury's end condition is not that both posteriors reach one together but the continuity of its value at $t_H$, where the waiting option overtakes conceding. A single-crossing property of $\varphi$, which uses ($P^+$), makes that point unique. This differs from the fixed outside option of \hyperlink{cite.comptejehiel2002}{Compte and Jehiel} (\hyperlink{cite.comptejehiel2002}{2002}): here the option's value moves with the time left before the deadline.
+
+In the regime names, ``T'' stands for the side that is \emph{tough} in the sense that the other side concedes: in TM the central bank's reputation completes first and the treasury concedes up front; in TFa and TF the central bank does.
+
+\subsection{The rate does not signal}
+\begin{proposition}\label{prop:R}
+Under Assumption~\ref{ass:B}, suppose that ($P^+$) holds at every $r\in(\rb,r_{\max}]$ and that $r_c$ is not at the tie of Theorem~\ref{thm:A}. Then every perfect Bayesian equilibrium of the two-stage game has the same outcome distribution as the one in which the rational central bank sets $r=r_c$ and then plays the equilibrium of Theorem~\ref{thm:A} at $r_c$.
+\end{proposition}
+\begin{proof}
+Any $r\ne r_c$ reveals that the central bank is rational. Claims 1 to 7 of Appendix~\ref{app:A} apply also with $z_M=0$, at the rate chosen, and the end condition for the central bank then gives $(1-A_M)e^{-\Lambda_M(T_e)}=0$ at the end time $T_e\le t_H<\Tb$, where $\Lambda_M$ is finite, so $A_M=1$: the central bank yields at once, which is worth $-\kappa_\omega x(b_0)^2$. At $r_c$ the rational central bank can also yield at once, so pooling is worth at least that. In TFa, TF and TF0 it concedes at $0$ with positive probability, so it is indifferent and its payoff is exactly $-\kappa_\omega x(b_0)^2$; separating is then outcome-equivalent to joining that atom. Partial separation raises the posterior of the pool, but $\tAG F$ and $t_H$ do not depend on $z_M$, so the total probability of yielding at $0$ is unchanged. In TM its payoff is strictly higher, so it pools for sure.
+\end{proof}
+
+So the rate is the committed hawk's rate: a mandate fixed before the standoff, such as a legislated rule or an announced path. Every comparative static below is a comparative static in that mandate, and $r^\dagger$ below is the inflation-minimizing mandate. The result is exactly as strong as Assumption~\ref{ass:B}: under passive beliefs that keep the prior after $r\neq r_c$, a deviation into the TM region would pay whenever $r_c$ lies outside it.
+
+\subsection{Debt space}
+Write the clocks in the variable $b$, using $dt=db/D$: $a(b)=\Lambda_M$ and $f(b)=\Lambda_F$ at the time debt reaches $b$, with slopes $a'=\lambda_M/D$, $f'=\lambda_F/D$.
+
+\begin{theorem}[debt-space reduction]\label{thm:B}
+The rate $r$ enters the equilibrium distribution of (who yields, $b(\tau)$) only through the central bank's flow cost per unit of debt $q=m(r)/(\kappa_\omega D)$, the treasury's flow cost per unit of debt $c_F/D$, the discount terms $\delta(b-S)/D$ and $\delta x^2/D$, and the hold point $b_H(r)$. In the benchmark $c_F=\delta=0$,
+\[
+a(b)=k\ln\frac{b-S}{b_0-S},\quad f(b)=2\ln\frac{x(b)}{x(b_0)}+\int_{b_0}^b q(\beta)\frac{\beta^2}{(\beta-S)^2}d\beta,\quad b_H=S+\frac h\psi(\bb-S),
+\]
+with $k=\psi/(\psi-h)\ge1$, and for linear $m$, $\partial_rq=\nu:=\mu[(\rb-g)b+d]/(\kappa_\omega D^2)\ge0$, with $\nu>0$ exactly when $\mu>0$ and ($\rb>g$ or $d>0$).
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:A} expresses the outcome through the clocks, the atoms and $t^*$, and each is a function of the clock slopes in $b$ and of $b_H$. Substituting \eqref{eq:haz} gives the formulas.
+\end{proof}
+
+So in the benchmark a hike does exactly one thing in debt space: it raises the central bank's own cost of waiting per unit of debt, which speeds up the treasury's clock $f$ and leaves $a$ and $b_H$ unchanged. Write $f_r=\partial_rf=\int_{b_0}^b\nu\beta^2/(\beta-S)^2d\beta$, nonnegative and nondecreasing in $b$, and positive and increasing when $\nu>0$.
+
+\section{The benchmark: backfire, help and the U-shape}\label{sec:bench}
+
+Throughout this section $c_F=\delta=0$, so $\Pi(b)=2x(b)$ (Lemma~\ref{lem:0}). Assume also that $\mu>0$, and that $\rb>g$ or $d>0$, so that $\nu>0$; when $\mu=0$, or when $\rb=g$ and $d=0$, $f$ does not depend on $r$ and every derivative below is zero.
+
+\subsection{Backfire when the binding constraint is reputational}
+
+\paragraph{Regime TM.} Here $b^*=\bAG M$ does not depend on $r$, the treasury's atom is $1-z_Fe^{f(b^*)}$, and integration by parts with $e^{-a(b^*)}=z_M$ gives
+\[
+P_F=1-z_Mz_F-z_F\int_{b_0}^{b^*}e^{f(b^*)-f(b)}e^{-a}a'\,db,\qquad
+\EPi=z_F\int_{b_0}^{b^*}e^{f(b^*)-f(b)}e^{-a}a'\,\Pi\,db+z_Mz_F\Pi(\bb).
+\]
+A hike raises $f(b^*)-f(b)$ for every $b<b^*$, since $f_r$ is increasing, and nothing else depends on $r$.
+
+\paragraph{Regime TFa.} Here $b^*=\bAG F$ solves $f(b^*)=-\ln z_F$ and moves down with $r$. Let $\Delta(b)=(b-S)f'(b)=2S/b+qb^2/(b-S)$ and $R=a'f_r/f'=kf_r/\Delta$. Define $b_R=\infty$ if $d\le\rho S$ and $b_R=2Sd/(d-\rho S)$ otherwise; $b_R\ge2S$ always.
+
+\begin{lemma}\label{lem:Rm}
+$\Delta$ is strictly decreasing on $[b_0,b_R]$, so $R$ is strictly increasing on $(b_0,b_R]$.
+\end{lemma}
+\begin{proof}
+$\Delta'=-2S/b^2+(qb^2/(b-S))[(b-2S)/(b(b-S))-\rho/D]$, and the bracket is $\le0$ iff $b(d-\rho S)\le2Sd$, that is $b\le b_R$. Since $f_r>0$ is increasing, $(\ln R)'=f_r'/f_r-\Delta'/\Delta>0$.
+\end{proof}
+
+\begin{condition}[$R\rho$]
+$\bAG F\le b_R$. A sufficient condition that does not involve $\bAG F$ is $r-g\ge d(\bb-2S)/(\bb S)$, which holds automatically if $\bb\le2S$ or $d=0$.
+\end{condition}
+
+\begin{theorem}[backfire, benchmark]\label{thm:C1}
+Let $c_F=\delta=0$. In regime TM, and in regime TFa under ($R\rho$), $d\EPi/dr>0$ and $dP_M/dr>0$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+TM follows from the representation above. For TFa, change variable to $u=f(b)\in[0,U]$, $U=-\ln z_F$. Then $P_F=z_M\int_0^Ue^{a(\beta(U))-a(\beta(u))}e^{-u}du$, and since $\partial_r\beta(u)=-f_r/f'$, the derivative of the exponent is $R(\beta(u))-R(b^*)<0$ by Lemma~\ref{lem:Rm}. So $P_F$ falls. For $\EPi$, write $E=e^{-a-f}$ and $P(b)=\int_{b_0}^bE(xf'-x')$. Differentiating and integrating by parts gives
+\[
+\frac{d\EPi}{dr}=2z_Me^{a(b^*)}I(b^*),\qquad I(b)=R(b)P(b)-\int_{b_0}^bExRf'\,d\beta,
+\]
+with $I(b_0)=0$ and $I'=ER[(\ln R)'Y-x']$, $Y=e^{a+f}P$. Appendix~\ref{app:TFa} shows $Y>x'/(\ln R)'$ on $(b_0,b^*]$ by comparing a lower bound on $Y$ with an upper bound on $x'/(\ln R)'$; their ratio is $1+(b-b_0)/(2(b_0-S))>1$.
+\end{proof}
+
+The argument uses neither the size of $q$ nor $k$ beyond $k\ge1$, so it holds uniformly in $\mu/\kappa_\omega$, $z_M$ and $z_F$. ($R\rho$) is sufficient, not necessary: the sign held in all 3,000 random draws without it.
+
+\subsection{Help when the waiting option binds}
+\begin{theorem}[helpful tightening, benchmark]\label{thm:C2}
+Let $c_F=\delta=0$. In regime TF, $d\EPi/dr<0$ and $dP_M/dr<0$. In TF0 both are zero.
+\end{theorem}
+\begin{proof}
+The central bank's atom depends only on $a(b_H)$, and neither $a$ nor $b_H$ depends on $r$. Since $f$ rises pointwise in $r$, the treasury's survival function falls, so the central bank's yield density in $b$, and the mass surviving to $\bb$, fall. $\Pi$ is fixed in $b$.
+\end{proof}
+
+\subsection{The U-shape and the inflation-minimizing mandate}
+\begin{theorem}[U-shape]\label{thm:D1}
+Let $c_F=\delta=0$ and $b_0<b_H<\bAG M$, with $b_H=S+h(\bb-S)/\psi$ and $\kappa_\omega=2\kappa(\omega+\rb-g)$, and consider the equation
+\begin{equation}\label{eq:rdag}
+2\ln\frac{x(b_H)}{x(b_0)}+\frac{\mu(r-\rb)}{\kappa_\omega}\int_{b_0}^{b_H}\frac{\beta^2\,d\beta}{[(r-g)\beta+d](\beta-S)^2}=-\ln z_F,
+\end{equation}
+whose left side is strictly increasing in $r$. Let $r^\dagger\in(\rb,r_{\max}]$ be its root if there is one; if the left side is at least $-\ln z_F$ as $r\downarrow\rb$, put $r^\dagger=\rb$, and if it is below $-\ln z_F$ at $r_{\max}$, put $r^\dagger=r_{\max}$. Assume ($R\rho$) at every $r>r^\dagger$, for which $b_H\le b_R(r^\dagger)$ suffices. Then $\EPi$ is strictly decreasing on $(\rb,r^\dagger)$ and strictly increasing on $(r^\dagger,r_{\max})$. If instead $b_H>\bAG M$, then $\EPi$ is strictly increasing on all of $(\rb,r_{\max})$, under ($R\rho$) wherever the regime is TFa. If $b_H\le b_0$, the regime is TF0 and $\EPi$ is constant.
+\end{theorem}
+\begin{proof}
+Let $b_0<b_H<\bAG M$. In TF, $\EPi$ falls (Theorem~\ref{thm:C2}); past the switch the regime is TFa, where it rises (Theorem~\ref{thm:C1}). The switch out of TF happens when $\bAG F(r)$ reaches $b_H$, and $\bAG F$ is strictly decreasing in $r$; \eqref{eq:rdag} is $f(b_H)=-\ln z_F$. Its left side is strictly increasing in $r$, so the root is unique. $\EPi$ is continuous at the switch because the atom and the end point move continuously. In the benchmark $a$ and $b_H$ do not depend on $r$, so the sign of $\bAG M-b_H$ is fixed and there is no TF$\to$TM switch. For ($R\rho$), $b_R$ is nondecreasing in $r$ and $\bAG F(r)\le b_H$ for $r>r^\dagger$, so $b_H\le b_R(r^\dagger)$ suffices. If $b_H>\bAG M$, the regime is TM or TFa at every rate, and $\EPi$ is continuous where the two meet, because both atoms vanish there.
+\end{proof}
+
+\begin{corollary}[the inflation-minimizing mandate]\label{cor:rdag}
+From \eqref{eq:rdag}: (i) $r^\dagger$ does not depend on $z_M$, as long as $z_M<((b_0-S)/(b_H-S))^k$, that is, $b_H<\bAG M$; (ii) $\partial r^\dagger/\partial\omega>0$: longer maturity lowers it; (iii) $\partial r^\dagger/\partial h<0$: more foreign holding of the debt (smaller $h$) raises it, and once $h\le\psi(b_0-S)/(\bb-S)$, $b_H$ falls to $b_0$ and the treasury never concedes; (iv) $r^\dagger$ depends on $\mu$ and $\kappa$ only through $\mu/\kappa$.
+\end{corollary}
+\begin{proof}
+(i) and (iv) are read off \eqref{eq:rdag}. For (ii), $\kappa_\omega$ rises with $\omega$, which lowers the left side, so the root moves up. For (iii), $b_H$ rises with $h$, which raises both terms of the left side.
+\end{proof}
+
+The intuition is a race. In TF the treasury's waiting option binds, and a tighter mandate raises the central bank's cost of waiting, so the treasury must concede faster to keep it indifferent, and it concedes more. Once the treasury's reputation would complete before the hold point, the treasury is the side the central bank cannot outlast, and a tighter mandate only raises the debt, and the inflation, at which the central bank yields.
+
+\subsection{Small flow costs and discounting}
+Within a regime, $P_M$ and $\EPi$ are $C^1$ in $(r,c_F,\delta)$: the hazards, $\Tb$ and $\varphi$ are smooth, $t_M^{AG}$, $t_F^{AG}$ and $t_H$ are $C^1$ by the implicit function theorem, and the outcomes are integrals of smooth integrands over intervals with $C^1$ end points. Every strict benchmark sign therefore survives small $(c_F,\delta)$.
+
+\begin{proposition}[robustness]\label{prop:robust}
+Let $K$ be a compact set of rates at which, in the benchmark, the regime is TM, or TFa with $b^*<b_R$, strictly. There is $\varepsilon>0$ such that for $c_F,\delta\in[0,\varepsilon)$ the regime is unchanged and $d\EPi/dr>0$, $dP_M/dr>0$ on $K$. The same holds with both signs negative for compact sets inside TF. If the benchmark switch $r^\dagger$ satisfies $b_H<\bAG M$ and ($R\rho$), then for small $(c_F,\delta)$, $\EPi$ stays strictly quasi-convex near $r^\dagger$ and its minimizer is the switch $r^\dagger(c_F,\delta)$, the root of $t_F^{AG}(r)=t_H(r)$, which is continuous with $r^\dagger(0,0)=r^\dagger$.
+\end{proposition}
+
+\section{Flow costs and discounting}\label{sec:disc}
+
+\subsection{The reversing channel}
+With $c_F>0$ or $\delta>0$ the central bank's clock depends on $r$:
+\[
+a'(b)=\frac{\lambda_M}{D}=\frac{c_F/D+\psi-\psi\delta(b-S)/D}{(\psi-h)(b-S)},\qquad
+\partial_ra'(b)=\frac{b\,[\psi\delta(b-S)-c_F]}{D^2(\psi-h)(b-S)}.
+\]
+$\psi\delta(b-S)$ is the treasury's gain per unit of time from postponing the consolidation payment, and $c_F$ is its flow cost of the standoff. A hike raises $D$, so each unit of debt takes less calendar time, which scales down both. If the delay gain dominates, a hike makes waiting costlier for the treasury per unit of debt, so the central bank must concede faster to keep it indifferent: $a'$ rises, and in TFa the central bank's atom $1-z_Me^{a(b^*)}$ shrinks. Every other place $r$ enters keeps the backfire sign: in $f'=2S/(b(b-S))+qb^2/(b-S)^2-\delta/D$ the discount term rises with $r$, and $\Pi$ does not depend on $r$. This motivates
+
+\begin{condition}[$Q$]
+$c_F\ge\psi\delta(\bb-S)$: the treasury's flow cost covers its delay gain.
+\end{condition}
+
+\begin{proposition}[the treasury's condition is needed]\label{prop:N}
+There are parameters satisfying ($P^+$) but not ($Q$), in regime TFa, with $d\EPi/dr<0$ and $dP_M/dr<0$. One example: $c_F=0$, $\delta=0.04664$, $\mu=0.5332$, $z_M=0.09827$, $z_F=0.04824$, $h=0.8643$, $\omega=1/19$, $d=0.003144$, $S=0.4758$, $\bb=2.399$, at $r=0.14288$ (with $b_0=\psi=\kappa=1$, $g=0.02$, $\rb=0.03$), where the computed derivatives are $d\EPi/dr=-0.967$ and $dP_M/dr=-0.379$.
+\end{proposition}
+Along $\delta$ at the same point the regime switches from TM to TFa between $\delta=0.01$ and $0.02$, and both signs turn negative later, inside TFa, between $0.02$ and $0.03$. In a search over 234 draws, 66 flipped sign, and every flip violated ($Q$) by a wide margin. The example of Proposition~\ref{prop:N} lies outside the range of Theorem~\ref{thm:Cd} for TFa, since $x(b_0)=0.524>\sqrt{z_F}/2=0.110$, so it shows only that ($P^+$) alone is not enough. The next proposition gives examples inside the ranges.
+
+\begin{proposition}[the treasury's condition is needed inside the ranges]\label{prop:N2}
+There are parameters that satisfy every hypothesis of Theorem~\ref{thm:Cd}, range conditions included, except ($Q_2$), with computed $d\EPi/dr<0$ and $dP_M/dr<0$. Take $b_0=\psi=\kappa=1$, $g=0.02$, $\rb=0.03$, $d=0$, $S=0.7$, $\bb=2$, $\omega=1/2$, $\mu=0.25$, $c_F=0$, $\delta=0.06$ and $r=0.10$. With $h=0.9$, $z_M=0.001$ and $z_F=0.5$ the regime is TFa, $x(b_0)=0.3\le\sqrt{z_F}/2=0.354$, ($M_{1/2}$) holds, and the computed derivatives are $d\EPi/dr=-0.00751$ and $dP_M/dr=-0.01354$. With $h=0.5$ (so $k=2$), $z_M=0.9\ge3^{-k/2}=1/3$ and $z_F=0.05$ the regime is TM, and the computed derivatives are $d\EPi/dr=-0.00064$ and $dP_M/dr=-0.00053$.
+\end{proposition}
+With $c_F$ raised to $0.114$, the bound in ($Q_2$), the computed derivatives of the TM example are positive ($+0.00088$ and $+0.00108$). The TFa example moves to regime TM at that $c_F$; with $z_F=0.9$ in place of $0.5$ the regime is TFa at both values of $c_F$, and the derivatives turn from $-0.000031$ and $-0.000044$ at $c_F=0$ to $+0.00049$ and $+0.00130$ at $c_F=0.114$. No bound on $\delta$ alone restores the sign when $c_F=0$, because Theorem~\ref{thm:Cd} allows $\rb=g$ with $d=0$, where $\nu=0$ and the benchmark channel is shut: in the TM example with $\rb=g=0.02$ in place of $\rb=0.03$, both computed derivatives are negative at $\delta=10^{-5}$, $10^{-4}$, $10^{-3}$ and $10^{-2}$, with $d\EPi/dr$ between $-0.0084\,\delta$ and $-0.0076\,\delta$ (\texttt{cexQ2.py}, \texttt{cex\_smalldelta.py}). When $\nu>0$ the benchmark sign returns for small $\delta$ (Proposition~\ref{prop:robust}).
+
+\subsection{Backfire with discounting}
+Three more conditions are needed. Write $w(b)=c_F-\psi\delta(b-S)$, the treasury's flow cost net of its delay gain.
+\begin{itemize}[leftmargin=*]
+\item ($\Delta\rho$) $\delta\le\rho$, one of ($P^+$)'s own sufficient conditions.
+\item ($Q_2$) $c_F\ge\psi\delta[(\bb-S)+2(b_0-S)]$: a little more than ($Q$).
+\item ($M_{1/2}$) $\mu(r-\rb)\ge\kappa_\omega\delta/4$: the central bank's flow cost covers its gain from delaying the inflation loss $\kappa_\omega x^2$ while $x\le\frac12$.
+\end{itemize}
+
+\begin{theorem}[backfire with flow costs and discounting]\label{thm:Cd}
+Assume ($P^+$), $d\ge0$, $r>\rb\ge g$, ($\Delta\rho$) and ($Q_2$); if $c_F=\delta=0$, assume also $\mu>0$ and ($\rb>g$ or $d>0$), so that $\nu>0$. Then $d\EPi/dr>0$ and $dP_M/dr>0$
+\begin{itemize}[leftmargin=*]
+\item in regime TM, if $z_M\ge3^{-k/2}$, with $k=\psi/(\psi-h)$;
+\item in regime TFa, if $x(b_0)\le\sqrt{z_F}/2$ and ($M_{1/2}$) holds.
+\end{itemize}
+With $\delta=0$ (any $c_F\ge0$) the same holds in TM for $z_M\ge2^{-k}$, and in TFa for $x(b_0)\le\sqrt{z_F}/2$ with no condition on the central bank.
+\end{theorem}
+
+The primitive conditions are statements about debt ranges. $z_M\ge3^{-k/2}$ gives $\bAG M\le b_0+(\sqrt3-1)(b_0-S)$, because $a'\ge k/(b-S)$, and $z_M\ge2^{-k}$ gives $\bAG M\le2b_0-S$. $x(b_0)\le\sqrt{z_F}/2$ gives $\bAG F\le2S$, because under ($M_{1/2}$) $f'\ge2(\ln x)'$ on $[b_0,2S]$.
+
+\paragraph{Proof outline.} Let $g=f'/a'=\lambda_F/\lambda_M$. In TM, change the variable to $u=a(b)$; then $P_M$ and $\EPi$ are integrals of $e^{F(A^*)-F(u)}e^{-u}$ against $1$ and $\Pi\circ\beta$, with $F(v)=f(\beta(v))$ and $A^*=a(b^*)$, and $\Pi\circ\beta$ is nondecreasing in $r$. So both signs follow from
+\[
+\mathcal G:=\partial_r\ln g+(\partial_b\ln g)\,\partial_r\beta>0\quad\text{on }[b_0,b^*].
+\]
+In TFa, change the variable to $u=f(b)$; both signs follow from monotonicity of $\tilde K=|a_r|+a'f_r/f'$ and a comparison of the same two bounds as in the benchmark. The full proofs are in Appendix~\ref{app:disc}. The TM case at $\delta>0$ is the one that needs a new idea:
+
+\begin{theorem}[TM with no condition on the central bank]\label{thm:T}
+Under the hypotheses of Theorem~\ref{thm:Cd} with $\delta>0$, in regime TM with $z_M\ge3^{-k/2}$, $\mathcal G>0$ on $[b_0,b^*]$. No condition on $\mu$ is needed.
+\end{theorem}
+The proof keeps the discount part of $\partial_r\Delta_\delta$, which is exactly what absorbs the deficit that a condition on the central bank would otherwise cover, and reduces the rest to one inequality in three bounded variables (Lemma~\ref{lem:L}), verified by branch and bound, which certifies every box below $1-10^{-3}$; on a grid the supremum is $2(\sqrt3-1)/\sqrt3\approx0.845$.
+
+\subsection{The central bank's condition}
+\begin{proposition}[the central bank's condition is needed in TFa]\label{prop:Nprime}
+There are parameters satisfying every hypothesis of Theorem~\ref{thm:Cd} for TFa except ($M_{1/2}$), with $d\EPi/dr<0$. One example (with $\psi=\kappa=b_0=1$, $d=0$): $g=0.005628$, $\rb=0.017112$, $r=0.018244$, $S=0.630603$, $\bb=1.731549$, $h=0.776096$, $\omega=1/4$, $\mu=0.129605$, $c_F=0.022448$, $\delta=0.012081$, $z_M=0.629304$, $z_F=0.978807$. There the computed derivatives are $d\EPi/dr=-0.0059$ and $dP_M/dr=+0.242$.
+\end{proposition}
+The mechanism is visible in an expansion as $z_F\to1$, where the dove's window closes and $b^*\to b_0$. With $\varepsilon=b^*-b_0$,
+\[
+\frac{d\EPi}{dr}\propto z_M\varepsilon^2C+o(\varepsilon^2),\qquad C=\frac{(\alpha+R')(A_2-A_3)}{2b_0}+\frac{\alpha S}{2b_0^2},
+\]
+where $A_2=qb^2/(b-S)$ and $A_3=\delta(b-S)/D$ at $b_0$, $\alpha=|a_r|'(b_0)$ and $R'=(a'f_r/f')'(b_0)$. $A_2\ge A_3$ is the central bank's condition at $b_0$. So $C<0$ exactly when that condition fails by more than $S/(b_0(1+R'/\alpha))$. In the example $C=-111.7$, and the predicted derivative at $z_F=0.9999$, $-2.095\times10^{-7}$, is within $0.3$ percent of the solver's $-2.090\times10^{-7}$ (at $z_F=0.999$ the solver's value is 3 percent smaller in size than the predicted one, at $z_F=0.99$ it is 27 percent smaller). Only expected inflation reverses; $P_M$ still rises.
+
+The headline is therefore asymmetric. The treasury's condition cannot be dropped (Proposition~\ref{prop:N2}). The central bank's condition matters only when the central bank is the side that concedes first (TFa). There, a mandate whose cost to the central bank is small in level but steep in $r$ can make a tighter mandate lower expected inflation, while still raising the chance that the central bank yields.
+
+\section{Where the backfire stops}\label{sec:long}
+
+The debt ranges in Theorem~\ref{thm:Cd} are not artefacts of the proofs alone. This section shows that in regime TM both signs fail in long enough standoffs once the treasury pays a flow cost, and it locates the exact point where each sign stops holding. Throughout, $\delta=0$ unless stated otherwise, and $\mu=0$ is allowed.
+
+\subsection{A second channel}
+At $\delta=0$ with $c_F>0$ a hike also slows the central bank's concessions per unit of debt, $a_r=-(c_F/(\psi-h))\int_{b_0}^b\beta/(D^2(\beta-S))\,d\beta<0$, which moves its concession point to higher debt. In TM the derivative of $P_M$ is an integral of $\Phi(A^*)-\Phi(u)$ against a positive weight, where $\Phi=f_r+g|a_r|$ in $u=a(b)$. The first part is increasing. The second is the treasury clock's rate times how far the central bank's endpoint moves; it rises and then falls, because $g$ falls like $(b-S)^{-1}$ while $|a_r|$ saturates. When the benchmark channel $f_r$ is weak and $b^*$ lies past the peak, $P_M$ falls. At $\delta=0$, moreover, $\bb$ enters only through $b_H$, so every $b^*$ is the endpoint of a genuine TM equilibrium once $z_M=e^{-a(b^*)}$, $z_F$ is small and $\bb$ is large.
+
+\begin{proposition}[long standoffs reverse both signs]\label{prop:Einf}
+Let $\delta=0$, $\mu=0$, $c_F>0$, $z_F<x(b_0)^2$, and let $\bb$ be large enough that $b_H>b^*$. Let $c_\Pi=(2\omega'-\delta)/(\omega'-\delta)$ be the constant of Lemma~\ref{lem:0}, here equal to $2$. As $z_M\to0$, so that $b^*\to\infty$ in TM,
+\[
+\frac{d\EPi/dr}{z_Fc_\Pi}\to-e^{f(\infty)}\int_{b_0}^\infty e^{-f-a}|a_r|\frac{S}{b^2}\,db<0,\]
+\[
+\frac{dP_M/dr}{z_F}\to-e^{f(\infty)}\int_{b_0}^\infty e^{-f-a}|a_r|\frac{2S}{b(b-S)}\,db<0.
+\]
+\end{proposition}
+The proof is in Appendix~\ref{app:long}. Without a flow cost there is no reversal at all:
+\begin{remark}\label{rem:c0}
+At $\delta=0$ and $c_F=0$, $a_r\equiv0$, and both derivatives are $\ge0$ on the whole TM range, with strict inequality when $\nu\not\equiv0$ on $[b_0,b^*]$.
+\end{remark}
+
+\subsection{The limit family and sharp thresholds}
+Normalize $b_0=\psi=1$, so $b^*$ is measured in units of initial debt. Let $L(b)=\ln[(1-S/b)/(1-S)]$, $H(b)=L(b)/b$, and
+\[
+J_P^0(B;S)=\int_1^B\frac{b^2}{(b-S)^4}[H(B)-H(b)]\,db,\]
+\[
+J_E^0(B;S)=2\int_1^B\frac{b}{(b-S)^3}[H(B)-H(b)]\,db+\int_1^B\frac{L(b)}{(b-S)^3}\,db.
+\]
+These are the limits, after dividing by a common positive factor, of the TM sign functionals for $P_M$ and $\EPi$ as $\mu=d=0$, $c_F/\rho\to0$ and $h\to0$. Both are elementary functions of $B$ and $S$ (Appendix~\ref{app:long}).
+
+\begin{theorem}[sharp thresholds]\label{thm:Theta}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item For each $S\in(0,1)$, $J_P^0(\cdot;S)$ and $J_E^0(\cdot;S)$ each have exactly one zero in $(1,\infty)$, $\theta_P(S)$ and $\theta_E(S)$; each is positive before its zero and negative after it.
+\item As $S\to0$, $J_P^0/S\to(B-1)^2(4-B)/(6B^3)$ and $J_E^0/S\to(B-1)^2(10-B)/(6B^3)$, so $\theta_P(0^+)=4$ and $\theta_E(0^+)=10$.
+\item Fix $S$ and $B>\theta_P(S)$. There are parameters with $\delta=\mu=d=0$, small $c_F$ and small $h$, and a TM equilibrium, stable in a neighbourhood of $r$, with $b^*=Bb_0<b_H$ and $dP_M/dr<0$. The same holds for $\EPi$ with $B>\theta_E(S)$, and for small $\delta>0$ under ($P^+$), ($\Delta\rho$), ($Q_2$) and $\rb\ge g$.
+\end{enumerate}
+\end{theorem}
+For $P_M$, $dJ_P^0/dB=H'(B)\int_1^Bb^2/(b-S)^4\,db$, $H$ rises to one peak and falls to $0$, and $J_P^0(\infty)<0$; at $S\to0$ the peak is at $2=2b_0-S$, exactly where the pointwise proof of Theorem~\ref{thm:Cd} stops. For $\EPi$ the single crossing needs a separate argument (Proposition~\ref{prop:X} in the appendix). Part (c) chooses $z_M=e^{-a(B)}$, $z_F<e^{-f(B)}$ and $\bb$ large, and uses continuity in $\delta$.
+
+\begin{table}[t]
+\centering
+\caption{Thresholds of the limit family (multiples of $b_0$)}\label{tab:theta}
+\begin{tabular}{lccccccccccc}
+\toprule
+$S$ & $0^+$ & 0.1 & 0.2 & 0.3 & 0.4 & 0.46 & 0.5 & 0.6 & 0.7 & 0.8 & 0.9\\
+\midrule
+$\theta_P(S)$ & 4 & 4.063 & 4.144 & 4.249 & 4.390 & 4.498 & 4.584 & 4.863 & 5.292 & 6.017 & 7.523\\
+$\theta_E(S)$ & 10 & 9.892 & 9.798 & 9.721 & 9.673 & 9.663 & 9.668 & 9.736 & 9.935 & 10.415 & 11.702\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The yield probability: the constant 4}
+At $\mu=0$, write $c=c_F/(\psi\rho)$, $e=d/\rho$ and $k=\psi/(\psi-h)$. The TM sign of $dP_M/dr$ at endpoint $B$ is the sign of
+\[
+J_P(B)=\int_1^Bm(b)[G(B)-G(b)]\,db,
+\]
+where, up to positive factors that do not depend on $b$,
+\[
+G(b)=\hat I(b)\frac{b+e}{b(b+e+c)},\qquad \hat I(b)=\int_1^b\frac{\beta\,d\beta}{(\beta+e)^2(\beta-S)},
+\]
+and $m(b)=b\,\mathcal D(b)\,u^{-3-k}e^{-kcK(b)}$, with $u=(b-S)/(1-S)$, $\mathcal D=b(b+e+c)/(b+e)$ and $K(b)=\int_1^bd\beta/((\beta+e)(\beta-S))$.
+
+\begin{lemma}[unimodality]\label{lem:U}
+For every $S\in[0,1)$, $c\ge0$ and $e\ge0$, $G$ rises from $G(1)=0$ to a single peak and then falls to $0$.
+\end{lemma}
+
+\begin{theorem}[exact threshold for the yield probability]\label{thm:ThetaP}
+Let $\delta=\mu=0$, $c_F>0$, $d\ge0$, $h\in[0,\psi)$ and $S\in(0,1)$. There is a unique $\theta(S,c,e,k)>1$ such that in TM $dP_M/dr>0$ for $b^*<\theta b_0$ and $dP_M/dr<0$ for $b^*>\theta b_0$. It is strictly increasing in $c$ and nondecreasing in $k$, and $\theta(S,c,e,k)\ge\theta_P(S)$, with $\inf_{c,e,k}\theta=\theta_P(S)$.
+\end{theorem}
+
+The proof has four steps: Lemma~\ref{lem:U} gives the unique zero; at a zero, $\partial_cJ_P/M=k\,\mathrm{Cov}(K,G)+G(B)(\E[y]-y(B))>0$ with $M=\int_1^Bm$ and $y=1/(b+e+c)$, because $G-G(B)$ changes sign once; at $c=0$, $J_P$ is linear in the integrand of $\hat I$ and $d$ only tilts it toward larger $b$, which raises the threshold; and the hold share $h$ only helps, because $m_k/m_1=ke^{-(k-1)A}$ is nonincreasing, where $A=\ln(b-S)-\ln(1-S)+cK$ is increasing. Then:
+
+\begin{theorem}[the constant 4]\label{thm:four}
+$\theta_P(S)>4$ for every $S\in(0,1)$. Hence at $\delta=\mu=0$, for every $c_F>0$, $d\ge0$, $h$ and $S$, a tighter mandate raises the probability that the central bank yields at every TM endpoint $b^*\le4b_0$. The constant $4$ is sharp: for every $\varepsilon>0$ there are parameters with $dP_M/dr<0$ at $b^*=(4+\varepsilon)b_0$, also with small $\delta>0$.
+\end{theorem}
+\begin{proof}[Proof idea]
+At $B=4$ the closed form reduces to $J_P^0(4;S)=N(S)/(12S^2(1-S)^3(4-S)^3)$ with $N(S)=q(S)\ln\frac{4(1-S)}{4-S}+96S-300S^2+213S^3-45S^4$ and $q(S)=33S^4-236S^3+528S^2-480S+128$. The power series of $N$ has $N_0=\dots=N_3=0$, $N_4=81/8$, and every coefficient positive (Appendix~\ref{app:four}).
+\end{proof}
+
+\subsection{Expected inflation: the constant $\ThE$}
+For $\EPi$ the sign at endpoint $B$ is that of
+\begin{equation}\label{eq:JE}
+J_E(B)=\int_1^BP(\beta)\,[2G(B)-G(\beta)]\,d\beta,\qquad P=\mathcal D\,u^{-2-k}e^{-kcK},
+\end{equation}
+with $G$ as above. Let $\theta_E(S,c,e,k)$ be the first zero of $J_E$ in $B>1$. In the limit family $\theta_E(S,0,0,1)=\theta_E(S)$ of Table~\ref{tab:theta}, and
+\[
+\ThE:=\min_{S\in(0,1)}\theta_E(S,0,0,1).
+\]
+
+\begin{theorem}[the constant for expected inflation]\label{thm:E}
+$\ThE\in(9.66,\,9.6631575]$, attained near $S=0.4608$. At $\delta=\mu=0$, for every $S\in(0,1)$, $c_F>0$, $d\ge0$ and $h\in[0,\psi)$, a tighter mandate raises expected inflation at every TM endpoint $b^*<\ThE b_0$. The constant is sharp: for every $B>\ThE$ there are parameters with $d\EPi/dr<0$ at $b^*=Bb_0$, also with small $\delta>0$.
+\end{theorem}
+
+The proof is computer-assisted. Its parts are as follows.
+\begin{enumerate}[leftmargin=*]
+\item \emph{The constant.} $J_E^0(9.66;S)>0$ for every $S$ (a power series near $0$, interval bisection on $[0.1,0.995]$, and an explicit bound near $1$), and $J_E^0(9.6631575;\,0.460788)<0$: the closed form of Appendix~\ref{app:long}, evaluated in interval arithmetic at 40 digits, gives $-1.958\times10^{-9}$ (and $+7.86\times10^{-10}$ at $B=9.6631574$). With the single crossing of $J_E^0$ this brackets $\ThE$. Sharpness is Theorem~\ref{thm:Theta}(c).
+\item \emph{Near the worst case.} The path from $(S,c,e,k)$ to the limit family removes $c$, then $k$, then $e$. At a zero of $J_E$,
+\[
+\frac{\partial_cJ_E}{\Pi}=2G(B)(\E_P[y]-y(B))+k\,\mathrm{Cov}_P(K,G),\qquad \frac{\partial_kJ_E}{\Pi}=\mathrm{Cov}_P(\ln(b-S)+cK,G),
+\]
+with $\Pi=\int_1^BP$ and $\E_P$, $\mathrm{Cov}_P$ the $P$-weighted moments. Because $G-\E_PG$ changes sign twice, these covariances are not signed in general. But $K$ and $\ln(b-S)+cK$ are increasing concave functions of $\chi=\ln(b-S)$, and if $\mathrm{Cov}_P(\chi,G)\ge0$ at a zero then $\mathrm{Cov}_P(g\circ\chi,G)\ge0$ for every increasing concave $g$ (Lemma~\ref{lem:Aprime}). The inequality $\mathrm{Cov}_P(\ln(b-S),G)>0$ at the first zero is proved by interval arithmetic on the box $S\in[0,0.9]$, $c,e\in[0,\frac12]$, $k\in[1,1.5]$. The $e$-step uses a single-crossing comparison at $c=0$, $k=1$ (Lemma~\ref{lem:DE}).
+\item \emph{Everywhere else.} Three lemmas show $\theta_E>B_t:=9.6632$ without any covariance. If $2G(B_t)\ge G$ on $[1,B_t]$, then $J_E>0$ on $(1,B_t]$ for every $k$ (Lemma~\ref{lem:half}); this condition only improves as $c$ grows (Lemma~\ref{lem:Cmono}); and a positive lower bound at one $k$, or at one exponent $c$, carries to all larger ones (Lemma~\ref{lem:Tk}). Interval certificates cover the rest of $S\le0.99$ and $S\in[0.98995,1-5\cdot10^{-5}]$, with compactified charts that reach $c=\infty$ and $e=\infty$. For $1-S\le5.1\cdot10^{-5}$ a hand proof applies (Theorem~\ref{thm:14a}). The three ranges overlap, so that no value of $S$ is left between floating-point end points.
+\end{enumerate}
+Appendix~\ref{app:E} gives the lemmas and Appendix~\ref{app:cert} the certificates.
+
+\subsection{With the benchmark channel}
+\begin{conjecture}\label{conj:Theta}
+At $\delta=0$, in TM, $dP_M/dr\ge0$ whenever $b^*<\theta_P(S)b_0$ and $d\EPi/dr\ge0$ whenever $b^*<\theta_E(S)b_0$, for every $c_F\ge0$, $h$, $d\ge0$, $\mu\ge0$ and $\rb\ge g$, with strict inequality when $c_F>0$ or $\nu\not\equiv0$.
+\end{conjecture}
+At $\mu=0$ the $P_M$ half is Theorem~\ref{thm:ThetaP}. For $\mu>0$ the benchmark channel adds two terms to $\Phi$; the first, $f_r$, is increasing, but the second need not be, so the argument does not carry over. The evidence: in 6,000 random draws at $\delta=0$, with $\mu>0$ in a third of them, $c_F$ from $10^{-6}$ to $10^2$ (so $c_F/\rho$ from $3.6\times10^{-6}$ to $1.05\times10^4$), and $b^*$ up to $1.6\,\theta_E(S)$, 2,877 draws reverse a sign inside the range. With $\theta_P(S)$ and $\theta_E(S)$ interpolated in $S$ on a grid of step $0.01$, the ratio of a draw's threshold to $\theta_P(S)$ or $\theta_E(S)$ is above one in all of these draws but two, where it is $0.99997$ for $P_M$. For the ten draws with the smallest ratio of each kind we recomputed $\theta_P$ and $\theta_E$ at the draw's own $S$ and the draw's threshold on a finer grid; all twenty ratios are then above one, the smallest being $1.00003$ for $P_M$ and $1.00001$ for $\EPi$. These draws all have $\mu=0$, $h\le3.1\times10^{-4}$ and $c_F\le8\times10^{-6}$ (\texttt{tm5\_cmp\_summary.py}). With $\delta>0$ under every hypothesis of Theorem~\ref{thm:Cd}, 235 draws with $b^*$ at $0.97$ times the relevant threshold all have the backfire sign.
+
+\section{Numerical evidence}\label{sec:num}
+
+The equilibrium is computed with Gauss--Legendre quadrature and root-finding for the end points (\texttt{model3.py}); an independent adaptive-quadrature solver in calendar time reproduces it to $10^{-15}$ in $\EPi$. Derivatives are central differences in $r$, checked at two step sizes.
+
+\paragraph{Signs.} Table~\ref{tab:signs} reports 1,498 random draws with $h\in[0.2,0.95]$, $\omega\in\{1/2,1/4,1/6,1/10,1/20\}$, $\mu\in[0.1,10]$ (log scale), $c_F=0$ with probability $2/3$ and otherwise uniform on $[0,0.03]$, $\delta=0$ or uniform on $[0,0.01]$, $z_M,z_F\in[0.01,0.5]$ (log scale), $d\in[0,0.05]$, $S\in[0.3,0.8]$, $\bb\in[1.3,2]$ and $r\in[0.032,0.12]$, keeping draws in the same regime on both sides of the difference. The backfire sign had no exception in the 673 TM and TFa draws. In TF, helpful tightening holds in the benchmark but fails in a third of general draws, which is why Theorem~\ref{thm:C2} is stated for the benchmark and Proposition~\ref{prop:robust} for small perturbations.
+
+\begin{table}[t]
+\centering
+\caption{Signs of the derivatives in 1,498 random draws}\label{tab:signs}
+\begin{tabular}{llccc}
+\toprule
+regime & case & sign $d\EPi/dr$ & sign $dP_M/dr$ & count\\
+\midrule
+TM & benchmark / general & $+$ & $+$ & 80 / 201\\
+TFa & benchmark / general & $+$ & $+$ & 141 / 251\\
+TF & benchmark & $-$ & $-$ & 136\\
+TF & general & $-$ / $-$ / $+$ & $-$ / $+$ / $+$ & 213 / 11 / 99\\
+TF0 & all & 0 & 0 & 366\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The minimizer.} Table~\ref{tab:rdag} compares the minimizer of $\EPi$, found by bounded Brent on a refined bracket, with the regime switch and with \eqref{eq:rdag}, for parameters $g=0.02$, $\rb=0.03$, $d=0.03$, $b_0=1$, $S=0.6$, $\bb=1.6$, $\psi=\kappa=1$ and $\omega=1/6$. All 90 runs were quasi-convex. With small flow costs and discounting the minimizer stays at the switch, as Proposition~\ref{prop:robust} says; with $c_F=0.02$ it can move inside TF.
+
+\begin{table}[t]
+\centering
+\caption{The inflation-minimizing mandate}\label{tab:rdag}
+\begin{tabular}{lccccc}
+\toprule
+seed & $c_F$ & $\delta$ & argmin & switch & equation \eqref{eq:rdag}\\
+\midrule
+$\mu=1$, $z_F=0.1$, $z_M=0.05$, $h=0.6$ & 0 & 0 & 0.128801 & 0.128801 & 0.128801\\
+same & 0.002 & 0.005 & 0.128671 & 0.128671 & --\\
+same & 0.01 & 0.01 & 0.109423 & 0.109423 & --\\
+same & 0.02 & 0 & 0.060238 & 0.079479 & --\\
+$\mu=1$, $z_F=0.2$, $z_M=0.05$, $h=0.6$ & 0 & 0 & 0.061234 & 0.061234 & 0.061234\\
+same & 0.02 & 0.01 & 0.049426 & 0.049426 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Thresholds with the full solver.} With $\mu=0$, $d=0$, $h=0.01$, $c_F=10^{-3}$, $g=\rb=0.01$ and $r=0.11$, the full equilibrium solver puts each sign flip within 2\% of the threshold computed from the sign functionals: at $S=0.46$, $dP_M/dr$ is $+6.0\times10^{-5}$ at $0.98$ times the $P_M$ threshold and $-5.9\times10^{-5}$ at $1.02$ times it, and $d\EPi/dr$ is $+5.1\times10^{-5}$ and $-4.9\times10^{-5}$ at the same multiples of the $\EPi$ threshold (4.546 and 9.750, against the limit values 4.498 and 9.663).
+
+\section{Conclusion}\label{sec:concl}
+
+A central bank that tightens against a treasury running deficits is playing a war of attrition whose stakes grow with the debt and whose end is the fiscal limit. In the benchmark without flow costs or discounting, when the binding constraint is the treasury's option to wait for that limit, a tighter mandate helps: it makes the treasury concede more often. When the binding constraint is reputational, it backfires: it raises both expected inflation and the probability that the central bank yields (in one of the two reputational regimes this is proved under a condition on the debt range). When the waiting option binds at low rates, the inflation-minimizing mandate sits at the switch between the two, and it solves an explicit equation with signed comparative statics in maturity and the holder base. With discounting the backfire result is proved, on explicit debt ranges, when each side's flow cost of fighting covers its own gain from delay; computed examples show that the treasury's version of that condition cannot be dropped, and the central bank's is needed only when the central bank is expected to concede.
+
+The backfire has a reach. Without discounting and without the benchmark channel, when the treasury pays a flow cost and is the side expected to concede, it holds for the yield probability in every standoff in which the central bank would concede before debt reaches four times its initial level, and for expected inflation in every such standoff in which the central bank would concede before debt reaches $\ThE\approx9.663$ times its initial level, and neither constant can be improved. Beyond them a second channel, through which a hike rescales calendar time and slows the central bank's concessions per unit of debt, can dominate.
+
+Three questions stay open: the thresholds with the benchmark channel active (Conjecture~\ref{conj:Theta}); the conditions under which tightening still helps in regime TF with general flow costs and discounting (the benchmark sign fails in computed cases with large $c_F$); and global quasi-convexity of $\EPi$ away from small $(c_F,\delta)$, which held in every case computed.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Every statement and every proof was derived again in a separate AI-assisted check, and the programs were run again, with two exceptions: the 6,000 draws behind Conjecture~\ref{conj:Theta} (\texttt{tm5\_cmp.py}) and the search whose saved file \texttt{tm0\_cex.py} reads (\texttt{tm\_hunt.py}) were not produced again, and their saved files were used. The following are proved by hand: Lemma~\ref{lem:0}, Theorem~\ref{thm:A}, Proposition~\ref{prop:R}, Theorem~\ref{thm:B}, Lemma~\ref{lem:Rm}, Theorems~\ref{thm:C1}, \ref{thm:C2} and~\ref{thm:D1}, Corollary~\ref{cor:rdag}, Proposition~\ref{prop:robust}, Theorem~\ref{thm:Cd} except its TM case with $\delta>0$, Proposition~\ref{prop:Einf}, Theorem~\ref{thm:Theta} with Proposition~\ref{prop:X}, Lemma~\ref{lem:U}, Theorem~\ref{thm:ThetaP}, and Lemmas~\ref{lem:Aprime}, \ref{lem:DE}, \ref{lem:half}, \ref{lem:Cmono} and~\ref{lem:Tk}; Theorem~\ref{thm:14a} is a hand argument with two numbers evaluated in interval arithmetic. Three results rest on a computer. Theorem~\ref{thm:T}, and with it the TM case of Theorem~\ref{thm:Cd} with $\delta>0$, rests on Lemma~\ref{lem:L}, one inequality in three bounded variables that is checked by branch and bound in floating point with monotone box bounds, not in interval arithmetic. Theorem~\ref{thm:four} rests on exact rational arithmetic for thirteen coefficients, a tail bound by hand and a closed form obtained symbolically. Theorem~\ref{thm:E} rests on the interval-arithmetic certificates of Appendix~\ref{app:cert}: the bracket for $\ThE$ at 40 digits, and the boxes of Table~\ref{tab:cert} in double precision with outward widening, under the assumption on the library logarithm and exponential stated there. The following are computed and not proved: Propositions~\ref{prop:N}, \ref{prop:N2} and~\ref{prop:Nprime} (a floating-point solver and central differences), the statement that ($R\rho$) is not necessary, the values of Table~\ref{tab:theta} and the location $S=0.4608$ of the minimum in Theorem~\ref{thm:E} (floating-point quadrature and root finding), the evidence for Conjecture~\ref{conj:Theta}, and Section~\ref{sec:num} with Tables~\ref{tab:signs} and~\ref{tab:rdag}.
+
+\textbf{Limits:} The model has two players, a rational and a committed type on each side, and a deterministic path of debt during the standoff; the equilibrium is characterized under the support restriction of Assumption~\ref{ass:B} and Condition~\ref{cond:P}. The backfire result with flow costs and discounting is proved on the explicit ranges of Theorem~\ref{thm:Cd}, not everywhere, and its conditions are sufficient conditions. The constants $4$ and $\ThE$ are proved without discounting and without the benchmark channel, when the treasury pays a flow cost; with the benchmark channel the thresholds are a conjecture. The certificates behind Theorem~\ref{thm:E} are finite computations that a reader checks by running the programs, not by reading; the double-precision certificates assume the accuracy of two library functions, which was tested and not proved, and Lemma~\ref{lem:L} is checked without interval arithmetic. Section~\ref{sec:num} is numerical. The paper contains no empirical work.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs (Python~3.11 with NumPy~2.0 or later, SciPy, SymPy and mpmath) and their saved outputs and logs are at \url{https://github.com/tatashbar/unpleasant-arithmetic-war-of-attrition}. Appendix~\ref{app:code} lists the programs by statement, and the file \texttt{code/README.md} gives the command and the run time of each.\par}
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{abreugul2000}
+Dilip Abreu and Faruk Gul.
+\newblock Bargaining and reputation.
+\newblock \emph{Econometrica}, 68\penalty0 (1):\penalty0 85--117, 2000.
+\newblock \doi{10.1111/1468-0262.00094}.
+
+\bibitem{alesinatabellini1987}
+Alberto Alesina and Guido Tabellini.
+\newblock Rules and discretion with noncoordinated monetary and fiscal
+  policies.
+\newblock \emph{Economic Inquiry}, 25\penalty0 (4):\penalty0 619--630, 1987.
+\newblock \doi{10.1111/j.1465-7295.1987.tb00764.x}.
+
+\bibitem{alesinadrazen1991}
+Alberto Alesina and Allan Drazen.
+\newblock Why are stabilizations delayed?
+\newblock \emph{American Economic Review}, 81\penalty0 (5):\penalty0
+  1170--1188, 1991.
+
+\bibitem{backusdriffill1985}
+David Backus and John Driffill.
+\newblock Inflation and reputation.
+\newblock \emph{American Economic Review}, 75\penalty0 (3):\penalty0 530--538,
+  1985.
+
+\bibitem{barnett2001}
+Richard~C. Barnett.
+\newblock Inflation, taxes, and the coordination of monetary and fiscal policy
+  by use of a game of chicken.
+\newblock \emph{Canadian Journal of Economics}, 34\penalty0 (1):\penalty0
+  82--99, 2001.
+\newblock \doi{10.1111/0008-4085.00063}.
+
+\bibitem{barro1986}
+Robert~J. Barro.
+\newblock Reputation in a model of monetary policy with incomplete information.
+\newblock \emph{Journal of Monetary Economics}, 17\penalty0 (1):\penalty0
+  3--20, 1986.
+\newblock \doi{10.1016/0304-3932(86)90003-6}.
+
+\bibitem{barthelemyplantin}
+Jean Barth{\'e}lemy and Guillaume Plantin.
+\newblock Fiscal and monetary regimes: A strategic approach.
+\newblock Working Paper 742, Banque de France, December 2019.
+
+\bibitem{bmp2024}
+Jean Barth{\'e}lemy, Eric Mengus, and Guillaume Plantin.
+\newblock The central bank, the treasury, or the market: Which one determines
+  the price level?
+\newblock \emph{Journal of Economic Theory}, 220:\penalty0 105885, 2024.
+\newblock \doi{10.1016/j.jet.2024.105885}.
+
+\bibitem{bassetto2002}
+Marco Bassetto.
+\newblock A game-theoretic view of the fiscal theory of the price level.
+\newblock \emph{Econometrica}, 70\penalty0 (6):\penalty0 2167--2195, 2002.
+\newblock \doi{10.1111/j.1468-0262.2002.00437.x}.
+
+\bibitem{bassettosargent2020}
+Marco Bassetto and Thomas~J. Sargent.
+\newblock Shotgun wedding: Fiscal and monetary policy.
+\newblock \emph{Annual Review of Economics}, 12:\penalty0 659--690, 2020.
+\newblock \doi{10.1146/annurev-economics-091319-050022}.
+
+\bibitem{bianchimelosi2019}
+Francesco Bianchi and Leonardo Melosi.
+\newblock The dire effects of the lack of monetary and fiscal coordination.
+\newblock \emph{Journal of Monetary Economics}, 104:\penalty0 1--22, 2019.
+\newblock \doi{10.1016/j.jmoneco.2018.09.001}.
+
+\bibitem{bianchimelosi2022}
+Francesco Bianchi and Leonardo Melosi.
+\newblock Inflation as a fiscal limit.
+\newblock Working Paper 2022-37, Federal Reserve Bank of Chicago, 2022.
+
+\bibitem{bfm2023}
+Francesco Bianchi, Renato Faccini, and Leonardo Melosi.
+\newblock A fiscal theory of persistent inflation.
+\newblock \emph{Quarterly Journal of Economics}, 138\penalty0 (4):\penalty0
+  2127--2179, 2023.
+\newblock \doi{10.1093/qje/qjad027}.
+
+\bibitem{camousmatveev}
+Antoine Camous and Dmitry Matveev.
+\newblock The central bank strikes back! {Credibility} of monetary policy under
+  fiscal influence.
+\newblock \emph{Economic Journal}, 133\penalty0 (649):\penalty0 1--29, 2023.
+\newblock \doi{10.1093/ej/ueac055}.
+
+\bibitem{cochrane2023}
+John~H. Cochrane.
+\newblock \emph{The Fiscal Theory of the Price Level}.
+\newblock Princeton University Press, 2023.
+
+\bibitem{comptejehiel2002}
+Olivier Compte and Philippe Jehiel.
+\newblock On the role of outside options in bargaining with obstinate parties.
+\newblock \emph{Econometrica}, 70\penalty0 (4):\penalty0 1477--1517, 2002.
+\newblock \doi{10.1111/1468-0262.00339}.
+
+\bibitem{corsettimackowiak2024}
+Giancarlo Corsetti and Bartosz Ma{\'c}kowiak.
+\newblock Gambling to preserve price (and fiscal) stability.
+\newblock \emph{IMF Economic Review}, 72\penalty0 (1):\penalty0 32--57, 2024.
+\newblock \doi{10.1057/s41308-023-00214-x}.
+
+\bibitem{dlw2011}
+Troy Davig, Eric~M. Leeper, and Todd~B. Walker.
+\newblock Inflation and the fiscal limit.
+\newblock \emph{European Economic Review}, 55\penalty0 (1):\penalty0 31--47,
+  2011.
+\newblock \doi{10.1016/j.euroecorev.2010.11.005}.
+
+\bibitem{desinopoli2025}
+Francesco De~Sinopoli, Leo Ferraris, and Claudia Meroni.
+\newblock Monetary and fiscal coordination: Who imposes discipline on whom?
+\newblock Working Paper 562, Department of Economics, University of Milano-Bicocca, 2025.
+
+\bibitem{dixitlambertini2003}
+Avinash Dixit and Luisa Lambertini.
+\newblock Interactions of commitment and discretion in monetary and fiscal
+  policies.
+\newblock \emph{American Economic Review}, 93\penalty0 (5):\penalty0
+  1522--1542, 2003.
+\newblock \doi{10.1257/000282803322655428}.
+
+\bibitem{fanning2016}
+Jack Fanning.
+\newblock Reputational bargaining and deadlines.
+\newblock \emph{Econometrica}, 84\penalty0 (3):\penalty0 1131--1179, 2016.
+\newblock \doi{10.3982/ECTA12628}.
+
+\bibitem{gieczewski2025}
+Germ{\'a}n Gieczewski.
+\newblock Evolving wars of attrition.
+\newblock \emph{Journal of Economic Theory}, 224:\penalty0 105967, 2025.
+\newblock \doi{10.1016/j.jet.2025.105967}.
+
+\bibitem{hww1988}
+Ken Hendricks, Andrew Weiss, and Charles~A. Wilson.
+\newblock The war of attrition in continuous time with complete information.
+\newblock \emph{International Economic Review}, 29\penalty0 (4):\penalty0
+  663--680, 1988.
+\newblock \doi{10.2307/2526827}.
+
+\bibitem{higham2002}
+Nicholas~J. Higham.
+\newblock \emph{Accuracy and Stability of Numerical Algorithms}.
+\newblock Society for Industrial and Applied Mathematics, second edition, 2002.
+\newblock \doi{10.1137/1.9780898718027}.
+
+\bibitem{hls2014}
+Andrew Hughes~Hallett, Jan Libich, and Petr Stehl{\'i}k.
+\newblock Monetary and fiscal policy interaction with various degrees of
+  commitment.
+\newblock \emph{Czech Journal of Economics and Finance (Finance a
+  {\'u}v{\v{e}}r)}, 64\penalty0 (1):\penalty0 2--29, 2014.
+
+\bibitem{kambe1999}
+Shinsuke Kambe.
+\newblock Bargaining with imperfect commitment.
+\newblock \emph{Games and Economic Behavior}, 28\penalty0 (2):\penalty0
+  217--237, 1999.
+\newblock \doi{10.1006/game.1998.0700}.
+
+\bibitem{leeper1991}
+Eric~M. Leeper.
+\newblock Equilibria under `active' and `passive' monetary and fiscal policies.
+\newblock \emph{Journal of Monetary Economics}, 27\penalty0 (1):\penalty0
+  129--147, 1991.
+\newblock \doi{10.1016/0304-3932(91)90007-B}.
+
+\bibitem{lns2015}
+Jan Libich, Dat~Thanh Nguyen, and Petr Stehl{\'i}k.
+\newblock Monetary exit and fiscal spillovers.
+\newblock \emph{European Journal of Political Economy}, 40:\penalty0 184--206,
+  2015.
+\newblock \doi{10.1016/j.ejpoleco.2015.10.004}.
+
+\bibitem{loewy1988}
+Michael~B. Loewy.
+\newblock Reaganomics and reputation revisited.
+\newblock \emph{Economic Inquiry}, 26\penalty0 (2):\penalty0 253--263, 1988.
+
+\bibitem{moore1979}
+Ramon~E. Moore.
+\newblock \emph{Methods and Applications of Interval Analysis}, volume~2 of
+  \emph{SIAM Studies in Applied Mathematics}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, PA,
+  1979.
+\newblock \doi{10.1137/1.9781611970906}.
+
+\bibitem{sargentwallace1981}
+Thomas~J. Sargent and Neil Wallace.
+\newblock Some unpleasant monetarist arithmetic.
+\newblock \emph{Federal Reserve Bank of Minneapolis Quarterly Review},
+  5\penalty0 (3):\penalty0 1--17, 1981.
+\newblock \doi{10.21034/qr.531}.
+
+\bibitem{sargent1986reagan}
+Thomas~J. Sargent.
+\newblock Interpreting the {Reagan} deficits.
+\newblock \emph{Federal Reserve Bank of San Francisco Economic Review},
+  (Fall):\penalty0 5--12, 1986.
+
+\bibitem{sims2011}
+Christopher~A. Sims.
+\newblock Stepping on a rake: The role of fiscal policy in the inflation of the
+  1970s.
+\newblock \emph{European Economic Review}, 55\penalty0 (1):\penalty0 48--56,
+  2011.
+\newblock \doi{10.1016/j.euroecorev.2010.11.010}.
+
+\bibitem{tabellini1986}
+Guido Tabellini.
+\newblock Money, debt and deficits in a dynamic game.
+\newblock \emph{Journal of Economic Dynamics and Control}, 10\penalty0
+  (4):\penalty0 427--442, 1986.
+\newblock \doi{10.1016/0165-1889(86)80001-X}.
+
+\bibitem{tabellini1987}
+Guido Tabellini.
+\newblock Central bank reputation and the monetization of deficits: The 1981
+  {Italian} monetary reform.
+\newblock \emph{Economic Inquiry}, 25\penalty0 (2):\penalty0 185--200, 1987.
+
+\bibitem{tucker2011}
+Warwick Tucker.
+\newblock \emph{Validated Numerics: A Short Introduction to Rigorous
+  Computations}.
+\newblock Princeton University Press, 2011.
+
+\end{thebibliography}
+
+
+\appendix
+
+\section{Proof of Theorem~\ref{thm:A}}\label{app:A}
+
+Write $S_i(t)=1-G_i(t)$ for the survival functions; $S_M\ge z_M$ and $S_F\ge z_F$ before $\Tb$. Let $T_i=\inf\{t:S_i(t)=z_i\}$ and $T_e=\min(T_M,T_F,t_H)$.
+
+\emph{Claim 1 (no common atom before $\Tb$).} If both had an atom at $t$, rational F could wait an instant and gain at least $(1-\alpha)(\psi-h)(b(t)-S)$ times M's atom, at a cost $O(\varepsilon)$; symmetrically for M with $\alpha\kappa_\omega x^2$.
+
+\emph{Claim 2 (no atoms after $0$).} If M had an atom at $t>0$, F would strictly prefer giving in just after $t$ to any time in $[t-\varepsilon,t)$, so $G_F$ is constant there; then M strictly prefers $t-\varepsilon$ to $t$, because $\ell_M$ is strictly increasing. The same argument rules out an atom of F.
+
+\emph{Claim 3 (no gaps on $[0,T_e]$).} If $G_M$ were constant on $[t_1,t_2]$, giving in at $t_1$ would be strictly better for F than at any $s\in(t_1,t_2]$, so $G_F$ is constant there too. Let $t_3$ be the supremum of times up to which both are constant. If $t_3<T_e$, someone gives in in every right neighbourhood of $t_3$ and, with no atoms, strictly prefers $t_1$. If $t_3\ge T_e$, F gives in with probability zero up to $\Tb$, so rational M, which has mass left at $t_1<T_M$, strictly prefers $t_1$, a contradiction with Claim 2 or with $T_e>0$.
+
+\emph{Claim 4 (hazards).} On $(0,T_e)$ both rational types are indifferent. F's expected loss from giving in at $t$ is $V_F(t)=\int_{[0,t)}[c_F(1-e^{-\delta s})/\delta+e^{-\delta s}h(b(s)-S)]dG_M(s)+S_M(t)\ell_F(t)$. Constancy of $V_F$ makes $G_M$ Lipschitz, with $-S_M'/S_M\cdot e^{-\delta t}(\psi-h)(b-S)=\ell_F'$, which is $\lambda_M$. The same computation for M gives $\lambda_F$.
+
+\emph{Claim 5 (the waiting option).} At a zero of $\varphi$, $\varphi'=\psi D-\delta e^{-\delta(\Tb-t)}h(\bb-S)+c_Fe^{-\delta(\Tb-t)}\ge\psi(D-\delta(b-S))+c_F>0$ by ($P^+$i), so $\varphi$ crosses zero at most once, from below. If M may yield at $s\in(t,\Tb)$, F's loss from $t$ on is $c_F(1-e^{-\delta(s-t)})/\delta+e^{-\delta(s-t)}h(b(s)-S)$, nondecreasing in $s$ by ($P^+$iii). So for $t<t_H$ giving in at $t$ is strictly better than holding when M gives in with probability zero on $(t,\Tb)$, and for $t>t_H$ holding is strictly better than giving in, whatever M does.
+
+\emph{Claim 6 (M is exhausted at $T_e$).} After $T_e$, F gives in with probability zero (Claim 5 if $T_e=t_H$; otherwise M no longer gives in or F has no rational mass left). If rational M mass remained, it would form an atom at $T_e$, which contradicts Claim 2 if $T_e>0$. So $(1-A_M)e^{-\Lambda_M(T_e)}=z_M$.
+
+\emph{Claim 7 (F's end condition).} Either F is exhausted at $T_e$, or $T_e=t_H$ and the rational F left there holds until $\Tb$: if mass remained at $T_e<t_H$ it would prefer giving in at $T_e$ to holding, which would be an atom.
+
+\emph{Solving the end conditions.} With $A_MA_F=0$: if $A_F>0$, then $T_e=\tAG M<\tAG F$ and $1-A_F=z_Fe^{\Lambda_F(\tAG M)}$ (TM). If $A_M>0$, then $T_e=\min(\tAG F,t_H)=t^*$ with $1-A_M=z_Me^{\Lambda_M(t^*)}$ (TFa or TF), and $T_e=0$ when $t_H=0$ (TF0). $A_M=A_F=0$ happens only at ties. At the tie $\tAG M=t_H<\tAG F$, both end conditions hold for any $A_F\in[0,1-z_Fe^{\Lambda_F(t_H)}]$, the rational F mass not in the atom and not conceding on $(0,t_H)$ holding. Existence follows by running the claims backwards: indifference holds on $(0,T_e)$ by construction, later times are worse, and in TF holding from $t_H$ is optimal with F's value continuous at $t_H$.
+
+For fixed parameters $\tAG M(r)-t_H(r)$ is real-analytic in $r$, so its zeros are isolated or fill an interval; in the benchmark the second case occurs exactly when $\bAG M=b_H$. At a TF$\to$TM switch, which needs $c_F>0$ or $\delta>0$, $\EPi$ and $P_M$ jump down as the treasury's atom appears.
+
+\section{The TFa bound in the benchmark}\label{app:TFa}
+
+\emph{Lower bound on $Y$.} $Y(b)=\int_{b_0}^be^{(a+f)(b)-(a+f)(\beta)}(xf'-x')(\beta)d\beta$. Use $e^{a(b)-a(\beta)}\ge(b-S)/(\beta-S)$ (since $k\ge1$), $e^{f(b)-f(\beta)}\ge(x(b)/x(\beta))^2$ (the $q$-part of $f'$ is nonnegative), and $xf'-x'\ge x'=S/\beta^2$. Then
+\[
+Y(b)\ge\frac{S(b-S)(b-b_0)(b+b_0-2S)}{2b^2(b_0-S)^2}.
+\]
+\emph{Upper bound on $Z=x'/(\ln R)'$.} On $[b_0,b_R]$, $(\ln R)'\ge f_r'/f_r$. With $\gamma=f_r'=\nu b^2/(b-S)^2$, $\nu'/\nu\ge-2/b$ gives $(\ln\gamma)'\ge-2/(b-S)$, so $f_r(b)\le\gamma(b)(b-S)(b-b_0)/(b_0-S)$ and $Z\le S(b-S)(b-b_0)/(b^2(b_0-S))$. The ratio of the two bounds is $1+(b-b_0)/(2(b_0-S))>1$, so $I'>0$ and $I(b^*)>0$.
+
+\section{Proofs for Section~\ref{sec:disc}}\label{app:disc}
+
+Notation: $A_1=2S/b$, $A_2=qb^2/(b-S)$, $A_3=\delta(b-S)/D$, $\Delta_\delta=A_1+A_2-A_3=(b-S)f'$ (and $\Delta_0=A_1+A_2$ its value at $\delta=0$), $E=(b-S)d/(bD)$, $B=(b-S)/b+A_3+E$, $\tilde s=w/D$, $\iota=\beta/(D^2(\beta-S))$, $J=\int_{b_0}^b\iota$, $\tilde J=\int_{b_0}^b\iota w$, and $\tau(b)=(b_0-S)/((b-S)(b-b_0))$. Then $g=(\psi-h)\Delta_\delta/(\psi+\tilde s)$, $a_r=-\tilde J/(\psi-h)$ and $\partial_r\beta=(b-S)\tilde J/(\psi+\tilde s)$ in TM.
+
+\paragraph{Three bounds.} (B1) $\Delta_0'/\Delta_0\ge-1/(b-S)$, using $q\ge0$ and $\rho/D\le1/b$. (B2) $D(b)^2J(b)\le b(b-b_0)/(b_0-S)$, from $D(b)/D(\beta)\le b/\beta$ and $\ln y\le y-1$. (B3) $(\ln J)'\ge\tau$, from $\iota(\beta)/\iota(b)\le((b-S)/(\beta-S))^2$.
+
+\paragraph{TM at $\delta=0$.} $\mathcal G\ge\partial_r\Delta/\Delta+[c_F/(\psi D+c_F)](b-D^2J)/D$, and by (B2) $b-D^2J\ge b(2b_0-S-b)/(b_0-S)\ge0$ for $b\le2b_0-S$.
+
+\paragraph{An identity and inequality~\eqref{eq:F6}.} Differentiating $A_3$ gives $(b-S)A_3'=A_3(\rho S+d)/D$, and with $\rho/D=(1-d/D)/b$,
+\[
+(b-S)\Delta_\delta'+\Delta_\delta=\frac{A_1S}{b}+\frac{A_2(b-S)}{b}-\frac{A_3(b+S)}{b}+(A_2-A_3)\frac{(b-S)d}{bD}.
+\]
+With $N=\psi\delta(\rho S+d)+\rho c_F=\rho(\psi D+w)-\psi(\rho-\delta)D$, ($\Delta\rho$) and $w\ge0$ give $N/(\psi D+w)\ge\delta$, and hence
+\begin{equation}\label{eq:F6}
+(b-S)\Delta_\delta'+\Delta_\delta(b-S)\frac{-\tilde s'}{\psi+\tilde s}\ge-\Delta_\delta+\frac{A_1S}{b}+(A_2-A_3)B.
+\end{equation}
+
+\paragraph{TM at $\delta>0$: proof of Theorem~\ref{thm:T}.} Let $\lambda=\tilde JD^2/(bw)$ and $\kappa=\psi\delta/w(b)$. Under ($Q_2$), $w(b)/w(b_0)\ge2(b_0-S)/(b-b_0+2(b_0-S))$, and with $y=(b-b_0)/(b_0-S)$ the condition $y\le w(b)/w(b_0)$ holds for $y\le\sqrt3-1$, which with (B2) gives $\lambda\le1$ on the TM range. Also $\nu\ge0$, so $\partial_r\Delta_\delta\ge\delta(b-S)b/D^2$. Multiplying $\mathcal G$ by $(\psi+\tilde s)\Delta_\delta D^2/b$ and using \eqref{eq:F6},
+\[
+\mathcal G(\psi+\tilde s)\Delta_\delta\frac{D^2}{b}\ge w\,[\kappa(b-S)+\mathrm{br}],\qquad
+\mathrm{br}=A_1(1-\lambda+\lambda S/b)+A_2(1-\lambda+\lambda B)+\lambda A_3(1-B).
+\]
+$\mathrm{br}$ is concave in $A_3$, which ranges over $0\le A_3<A_1+A_2$ (($P^+$ii)) and $A_3+E\le(b-S)/b$ (($\Delta\rho$)). Checking the end points: $\mathrm{br}\ge0$ if $A_3=0$, if $b<2S$, or if $2S\le b\le3S$; for $b>3S$, with $m=\min(E,(b-3S)/b)$, $\mathrm{br}\ge\min\{0,A_1[1-\lambda(1+m)]\}$. With $\eta=d/D(b)$ and $\rho_\eta(\beta)=b/(\eta b+(1-\eta)\beta)$, $\lambda=\lambda_0+\kappa\lambda_1$ exactly, where $\lambda_0=b^{-1}\int_{b_0}^b\rho_\eta^2\beta/(\beta-S)d\beta$ and $\lambda_1=b^{-1}\int_{b_0}^b\rho_\eta^2\beta(b-\beta)/(\beta-S)d\beta$. So for $b>3S$,
+\[
+\kappa(b-S)+A_1[1-\lambda(1+m)]=A_1[1-\lambda_0(1+m)]+\kappa[(b-S)-A_1\lambda_1(1+m)].
+\]
+The $\kappa$ term is positive because $A_1\lambda_1(1+m)\le2Sy^2(1-S)<1.08S<b-S$. The $\lambda_0$ term is positive by:
+
+\begin{lemma}\label{lem:L}
+With $b_0=1$ and $b=1+y(1-S)$, on $0<S$, $0<y\le\sqrt3-1$, $b>3S$, $\eta\in[0,1]$,
+\[
+\Big(1+\min\Big\{\frac{(b-S)\eta}{b},\frac{b-3S}{b}\Big\}\Big)\int_{1/b}^1\frac{bu\,du}{(\eta+(1-\eta)u)^2(bu-S)}<1.
+\]
+\end{lemma}
+The integrand is monotone in each variable, so on any box an upper bound uses the integrand at the worst corner and a left-endpoint Riemann sum (an upper bound for a decreasing integrand). Branch and bound over $[0,0.47]\times[0,\sqrt3-1]\times[0,1]$ certifies every box below $1-10^{-3}$ in 36 terminal boxes; the supremum is $2(\sqrt3-1)/\sqrt3=0.845$, approached as $S\to0$, $\eta\to1$, $y\to\sqrt3-1$. This step uses floating-point arithmetic with monotone bounds, not interval arithmetic; its margin is $10^{-3}$, many orders above rounding error.
+
+\paragraph{TFa.} In $u=f(b)$, $\partial_rA=-\tilde K$ with $\tilde K=|a_r|+R$, $R=a'f_r/f'$, and
+\[
+\frac{d(\EPi/c_\Pi)}{dr}=z_Me^{a^*}\Big[I_K(b^*)+\int_{b_0}^{b^*}e^{-a-f}x'|a_r|\,db\Big],\quad I_K=\tilde KP-\int e^{-a-f}x\tilde Kf',
+\]
+with $c_\Pi=(2\omega'-\delta)/(\omega'-\delta)$. Under ($M_{1/2}$) on $[b_0,2S]$, $f'\ge2(\ln x)'$, so the lower bound on $Y$ of Appendix~\ref{app:TFa} still holds. For the two branches, $(\ln\tilde J)'\ge\tau w(b)/w(b_0)$ by (B3), and $(\ln R)'\ge\tau$ because $(\ln g)'\le0$ on $[b_0,2S]$, which uses $-\Delta_0'\ge(\rho/D)\Delta_0$ for $b\le2S$ and $\delta\le\rho$. Since $(\ln(X+Y))'\ge\min((\ln X)',(\ln Y)')$, $(\ln\tilde K)'\ge\tau w(b)/w(b_0)>0$, so $P_M$ rises, and $Y\ge x'/(\ln\tilde K)'$ reduces to $w(b)\ge2\psi\delta(b_0-S)$, which ($Q_2$) gives. The extra integral is strictly positive.
+
+\section{Proofs for Section~\ref{sec:long}}\label{app:long}
+
+\paragraph{The TM identity.} In $u=a(b)$ with $W=e^{F(A^*)-F(u)-u}$, $X(u)=x(\beta(u))$, $\alpha(u)=|a_r(\beta(u))|$ and $\alpha_u=d\alpha/du$, integration by parts with $WF'=-W'-W$ gives, at $\delta=0$,
+\[
+\frac{d\EPi/dr}{z_Fc_\Pi}=\int_0^{A^*}W[f_r(b^*)-f_r]X\,du+g\alpha\big|_{A^*}\int_0^{A^*}WX\,du+e^{-A^*}\alpha(A^*)X(A^*)+\int_0^{A^*}WX(\alpha-\alpha_u)\,du,
+\]
+and the same with $X\equiv1$ for $P_M$.
+
+\paragraph{Proof of Proposition~\ref{prop:Einf}.} With $\mu=0$, $f_r\equiv0$ and $f'=2S/(b(b-S))$, so $f(\infty)$ is finite and the bound on $z_F$ keeps the regime TM for every $b^*$. Since $a'\ge k/(b-S)$, $a\to\infty$; $g\to0$ and $\alpha$ is bounded, so the boundary terms vanish, and the last term converges by dominated convergence. Integrating by parts once more, using $\alpha(0)=0$, gives $e^{f(\infty)}\int e^{-f-a}\alpha(x'-f'x)\,db$, and at $\mu=0$, $f'x=2S/b^2=2x'$.
+
+\paragraph{Closed forms.} $J_P^0$ and $J_E^0$ are rational functions of $B$, $S$, $\ln B$, $\ln(B-S)$ and $\ln(1-S)$; they are derived symbolically in \texttt{tm7\_closedforms.py} and agree with quadrature to 11 digits. For example $J_E^0(9.66;0.46)=8.6278758\times10^{-5}$. Since $bH(b)=L(b)$, $J_E^0=2H(B)M_1(B)-T(B)$ with $M_1=\int_1^Bb/(b-S)^3\,db$ and $T=\int_1^BL(b)/(b-S)^3\,db$, and, writing $L$ for $L(B)$,
+\[
+M_1=\frac1{1-S}+\frac{S}{2(1-S)^2}-\frac1{B-S}-\frac{S}{2(B-S)^2},\]
+\[
+T=-\frac{L}{2(B-S)^2}+\frac12\Big[\frac{L}{S^2}+\frac1{S(B-S)}-\frac1{S(1-S)}-\frac1{2(B-S)^2}+\frac1{2(1-S)^2}\Big].
+\]
+This is the form evaluated at $B=9.6631575$ in the proof of Theorem~\ref{thm:E}.
+
+\begin{proposition}\label{prop:X}
+For every $S\in(0,1)$, $J_E^0(\cdot;S)$ has exactly one zero in $(1,\infty)$.
+\end{proposition}
+\begin{proof}
+$dJ_E^0/dB=2H'(B)M_1(B)+L(B)/(B-S)^3$ with $M_1=\int_1^Bb/(b-S)^3$, and $H'=N/B^2$, $N=L'B-L$. Its sign is that of $Q(B)=1+2N M_1(B-S)^3/(B^2L)$. Up to the peak of $H$, $N\ge0$ and $Q>0$. After it, $Q=1-2[(-N)/L]M_1(B-S)^3/B^2$, and each factor is positive and strictly increasing, so $Q$ crosses zero once. And $J_E^0(\infty)=-\int_1^\infty L/(b-S)^3<0$.
+\end{proof}
+
+\paragraph{Proof of Lemma~\ref{lem:U}.} Write $G=(\zeta/b)\hat I$ with $\zeta=(b+e)/(b+e+c)$ and $r_\zeta=-(\zeta/b)'/(\zeta/b)=1/b-C$, $C=c/((b+e)(b+e+c))$. Then $G'$ has the sign of $-v$ with $v=\hat I/\hat I'-1/r_\zeta$ and $v(1)<0$. At a zero of $v$, $r_\zeta^2v'=r_\zeta^2+r_\zeta(-\hat I''/\hat I')+r_\zeta'$, with $r_\zeta^2+r_\zeta'=-2ce/(b(b+e)^2(b+e+c))$ and $-\hat I''/\hat I'=2/(b+e)-1/b+1/(b-S)>2/(b+e)$. Since $r_\zeta=[(b+e)^2+ce]/(b(b+e)(b+e+c))>0$,
+\[
+r_\zeta^2v'>\frac{2r_\zeta}{b+e}-\frac{2ce}{b(b+e)^2(b+e+c)}=\frac{2}{b(b+e+c)}>0 .
+\]
+So $v$ crosses zero at most once, upward, and $G$ rises and then falls. As $b\to\infty$, $G\to0$.
+
+\paragraph{Proof of Theorem~\ref{thm:ThetaP}.} \emph{Uniqueness.} $dJ_P/dB=G'(B)\int_1^Bm$, so by Lemma~\ref{lem:U} $J_P$ rises to the peak of $G$ and falls afterwards, to $J_P(\infty)=-\int mG<0$. \emph{In $c$.} With $y=1/(b+e+c)$, $\partial_c\ln m=y-kK$ and $\partial_cG=-yG$. At a zero, $\E_m[G]=G(B)$, and
+\[
+\partial_cJ_P\Big/\int_1^Bm=k\,\mathrm{Cov}_m(K,G)+G(B)(\E_m[y]-y(B)).
+\]
+The second term is positive because $y$ is decreasing; the first is nonnegative because $G-G(B)$ changes sign once, from negative to positive, and $K$ is increasing. Since $\partial_BJ_P<0$ at the zero, $\theta$ increases in $c$. \emph{In $e$, at $c=0$.} $J_P$ is linear in $\kappa_e(\beta)=\beta/((\beta+e)^2(\beta-S))$: $J_P=\int\kappa_e\Psi_B$ with $\Psi_B$ increasing and independent of $e$; $\kappa_e/\kappa_0=\beta^2/(\beta+e)^2$ is increasing, so $J_{P,e}(B)\ge(\kappa_e/\kappa_0)(\beta_0)J_{P,0}(B)$ at the sign change $\beta_0$ of $\Psi_B$. \emph{In $k$.} Write $J_k(B)=\int G'(\beta)M_k(\beta)\,d\beta$ with $M_k$ the cumulative weight; $m_k/m_1=ke^{-(k-1)A}$ is nonincreasing, so $M_k/M_1$ is nonincreasing and $J_k(B)\ge0$ whenever $J_1\ge0$ on $[1,B]$. Chaining $c$, then $e$ at $c=0^+$, then $k$ gives $\theta\ge\theta_P(S)$; Theorem~\ref{thm:Theta}(c) gives the infimum.
+
+\section{Proof of Theorem~\ref{thm:four}}\label{app:four}
+
+Write $\ln\frac{4(1-S)}{4-S}=\sum_{m\ge1}u_mS^m$ with $u_m=-(1-4^{-m})/m$, so $N_n=\sum_{j=0}^4q_ju_{n-j}+[\text{polynomial part}]$. Exact rational arithmetic gives $N_0=\dots=N_3=0$, $N_4=81/8$, and $N_5,\dots,N_{12}=6.581,5.063,4.140,3.525,3.083,2.748,2.483,2.267$. For $n\ge13$, split $N_n=A_n+B_n$ with
+\[
+A_n=-\sum_j\frac{q_j}{n-j}=\frac{3(9n^4-90n^3+303n^2-158n-1024)}{n(n-1)(n-2)(n-3)(n-4)},\qquad|B_n|\le\frac{34048\cdot4^{-n}}{n-4}.
+\]
+Then $nA_n\ge5.90$ while $n|B_n|\le7.3\times10^{-4}$, so $N_n>0$. Hence $J_P^0(4;S)>0$, and by Theorem~\ref{thm:Theta}(a), $\theta_P(S)>4$. As $S\to0$, $J_P^0(4;S)\sim0.01318\,S^2$.
+
+\section{The lemmas behind Theorem~\ref{thm:E}}\label{app:E}
+
+Throughout, $\delta=\mu=0$, $b_0=\psi=1$, $c=c_F/\rho$, $e=d/\rho$, $k=1/(1-h)$, and $G$, $P$, $J_E$ are as in \eqref{eq:JE}. Write $B_t=9.6632$, slightly above the upper end of the bracket for $\ThE$, and $g_t=G(B_t)$.
+
+\begin{lemma}\label{lem:Aprime}
+At a zero $B$ of $J_E$, if $\mathrm{Cov}_P(\chi,G)\ge0$ for an increasing $\chi$, then $\Pi\,\mathrm{Cov}_P(g\circ\chi,G)\ge g'(\chi(B))\,\Pi\,\mathrm{Cov}_P(\chi,G)\ge0$ for every increasing concave $g$.
+\end{lemma}
+\begin{proof}
+Let $R(t)=\int_t^B(G-\E_PG)P$. At a zero $\E_PG=2G(B)>G(B)>0$, so by Lemma~\ref{lem:U} $G-\E_PG$ is negative, positive, negative, and $R$ changes sign once, from $+$ to $-$. With $A_\chi(s)=\int_1^s\chi'R\ge\min(0,A_\chi(B))$ and $A_\chi(B)=\Pi\,\mathrm{Cov}_P(\chi,G)$, $\int(g\circ\chi)'R=g'(\chi(B))A_\chi(B)-\int A_\chi\,d[g'\circ\chi]$.
+\end{proof}
+
+\begin{lemma}\label{lem:DE}
+At $c=0$ and any $k$, $d\ge0$ only raises the first zero of $J_E$.
+\end{lemma}
+\begin{proof}
+At $c=0$, $J_E$ is linear in $\kappa_e$ with an increasing kernel $\Psi_B^E(\beta)=2\Pi/B-\int_\beta^BP(b)\,db/b$, where $\Pi=\int_1^BP$ (at $c=0$, $P=b\,u^{-2-k}$ does not depend on $e$) and $\Psi^E_B(B)>0$; the comparison of Theorem~\ref{thm:ThetaP}'s $e$-step applies.
+\end{proof}
+
+\begin{lemma}[half-max]\label{lem:half}
+If $2G(B_t)\ge G(b)$ for every $b\in[1,B_t]$, then $J_E>0$ on $(1,B_t]$ for every $k\ge1$.
+\end{lemma}
+\begin{proof}
+For $B$ up to the peak of $G$, $2G(B)-G(\beta)\ge G(B)>0$. Past the peak, $G(B)\ge G(B_t)$, so $2G(B)-G(\beta)\ge2G(B_t)-G(\beta)\ge0$, with strict inequality near $\beta=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:Cmono}
+For $b<B$, $G(B)/G(b)$ is increasing in $c$, so the condition of Lemma~\ref{lem:half} is preserved as $c$ grows.
+\end{lemma}
+\begin{proof}
+$\hat I$ does not depend on $c$, and $\partial_c\ln[G(B)/G(b)]=1/(b+e+c)-1/(B+e+c)>0$.
+\end{proof}
+
+\begin{lemma}[one $k$ covers all larger $k$]\label{lem:Tk}
+Write the $c$ in the exponent of $P$ as $c_w$. Take $b_a$ up to the peak of $G$, and let
+\[
+Q(k,c_w)=\int_1^{b_a}P(2g_t-G)^+\,d\beta-\int_1^{B_t}P(G-2g_t)^+\,d\beta.
+\]
+If $Q(k_0,c_{w,0})>0$, then $Q(k,c_w)>0$ for every $k\ge k_0$ and $c_w\ge c_{w,0}$, and $J_E>0$ on $(1,B_t]$.
+\end{lemma}
+\begin{proof}
+For $B$ past the peak, $J_E(B)\ge\int_1^BP(2g_t-G)\ge Q$. If the negative part $N$ is not identically zero, let $b_2<b_3$ be the points where $G$ crosses $2g_t$; the first integral $A$ lives on $[1,\min(b_a,b_2)]$ and $N$ on $[b_2,b_3]$. Both depend on $(k,c_w)$ through $e^{-k(\ln u+c_wK)}$, and $\ln u+c_wK$ is increasing, so $\partial\ln A\ge\partial\ln N$ in each of $k$ and $c_w$, and $N/A$ is non-increasing.
+\end{proof}
+
+The certificates of Appendix~\ref{app:cert} apply Lemma~\ref{lem:Tk} with the exponent frozen at the smallest $c$ of each box, so only $\mathcal D$ and $G$ carry the $c$-interval. Very close to $S=1$ an explicit bound suffices.
+
+\begin{theorem}\label{thm:14a}
+If $\sigma:=1-S\le5.1\times10^{-5}$, then $\theta_E(S,c,e,k)>B_t$ for every $c,e\ge0$ and $k\ge1$.
+\end{theorem}
+\begin{proof}
+Use $u=(b-S)/\sigma$, so $b=1+\sigma(u-1)$. By Lemma~\ref{lem:Tk} it suffices to take $k=1$ and $c_w=0$, so $P=\mathcal Du^{-3}$, and $G=\hat I/\mathcal D$ with $\hat I(u)=\int_1^uq(\beta(v))\,dv/v$, $q(\beta)=\beta/(\beta+e)^2$. Fix $\eta=0.05$ and $V_0=1+\eta/\sigma$. On $\beta\in[1,1+\eta]$: $q(\beta)/q(1)\in[1/\beta,\beta]$; $\mathcal D$ is increasing, since $\mathcal D'=1+ce/(b+e)^2$; and $\mathcal D(\beta)/\mathcal D(1)\le\beta$. Hence $g_t\ge q(1)\ln V_0/((1+\eta)B_t\mathcal D(1))$, and for $u\le V_0$
+\[
+G(u)\le\kappa\ln u\cdot g_t,\qquad\kappa=\frac{(1+\eta)^2B_t}{\ln V_0},
+\]
+while $G\le B_tg_t$ on $[1,B_t]$. Let $u^*=e^{2/\kappa}\le V_0$. If $G\le2g_t$ throughout, Lemma~\ref{lem:half} applies. Otherwise $b_a=\beta(u^*)$ lies below the first crossing of $2g_t$, and
+\[
+A\ge\sigma\mathcal D(1)g_t\int_1^{u^*}u^{-3}(2-\kappa\ln u)\,du=\sigma\mathcal D(1)g_t\Big[1-\frac{1-u^{*-2}}{2\ln u^*}\Big],
+\]
+\[
+N\le\tfrac12\sigma\mathcal D(1)g_t(B_t-2)\Big[\frac{1+\eta}{u^{*2}}+\frac{B_t}{V_0^2}\Big],
+\]
+using $\mathcal D\le(1+\eta)\mathcal D(1)$ on $[u^*,V_0]$ and $\mathcal D\le B_t\mathcal D(1)$ beyond. At $\sigma=5.1\times10^{-5}$, $\kappa=1.54648$, $u^*=3.64464$, and the brackets give $0.642485$ against $0.605823$ even without the factor $\frac12$ (interval arithmetic at 30 digits). As $\sigma$ falls, $u^*$ and $V_0$ rise, $1-(1-u^{-2})/(2\ln u)$ increases in $u$, and the right side decreases, so the inequality holds for all smaller $\sigma$.
+\end{proof}
+
+\section{The computer-assisted steps}\label{app:cert}
+
+\paragraph{Arithmetic.} The bracket for $\ThE$ uses mpmath interval arithmetic at 40 digits, Theorem~\ref{thm:14a} uses it at 30 digits, and Lemma~\ref{lem:L} is checked by branch and bound in floating point with monotone box bounds. All other certificates use float64 interval arithmetic, widened outward by 4 units in the last place after every elementary operation. Every long sum is widened by $\gamma_n\sum|x_i|$ with $\gamma_n=n\varepsilon/(1-n\varepsilon)$, $\varepsilon=2^{-53}$, times a safety factor 1.01, which bounds the rounding error of a floating sum in any order (\hyperlink{cite.higham2002}{Higham}, \hyperlink{cite.higham2002}{2002}, \S4.2). Powers are repeated interval products. The only assumption is that NumPy's \texttt{log} and \texttt{exp} are accurate to within 4 units in the last place on the platform used (Windows~11 on x86-64, Python~3.11.0, NumPy~2.4.2). A test against 200-bit reference values (about 60 digits) at $1.4\times10^5$ points for each function gave errors below $0.6$ units (\texttt{ulp\_test.py}); this is a test, not a proof. Integrals are enclosed by Riemann sums of interval enclosures of the integrand on each piece, cumulative where a partial integral is needed. Over a box of parameters each quantity is enclosed twice, by direct interval evaluation and by the mean-value form $f(\text{mid})+\nabla f(\text{box})\cdot(\text{box}-\text{mid})$, with the gradient from forward-mode interval differentiation, and the two are intersected. The radius of the box in each coordinate is computed as $\max(r-\text{mid},\text{mid}-l)$ and rounded up. The mean-value form is valid because each certified quantity is $C^1$ in the parameters and the Riemann sums of the derivative enclosures enclose the derivatives of the integrals. Non-rigorous inputs (brackets, the constant $\lambda$ below, the cut $b_a$) affect only tightness. Boxes are bisected until certified. On these methods see \hyperlink{cite.moore1979}{Moore} (\hyperlink{cite.moore1979}{1979}) and \hyperlink{cite.tucker2011}{Tucker} (\hyperlink{cite.tucker2011}{2011}).
+
+\paragraph{The covariance inequality near the worst case.} At the first zero $U^*$ of $J_E$, $\Pi\,\mathrm{Cov}_P(\chi,G)=F_\lambda(U^*)$ for every constant $\lambda$, where $F_\lambda(U)=\int_1^U(\chi-\lambda)(G-2G(U))P$. With $\lambda\approx\E_P\chi$, $F_\lambda$ is nearly flat in $U$, so it can be bounded over a whole bracket $[U_l,U_r]$ certified by $J_E(U_l)>0>J_E(U_r)$, without locating $U^*$. On each box the certificate checks that $G$ is still rising at a node (so $J_E>0$ before it, by Lemma~\ref{lem:U}), that $J_E>0$ on every piece up to $U_l$, that $J_E(U_r)<0$, and that $F_\lambda>0$ on $[U_l,U_r]$.
+
+\begin{table}[t]
+\centering\small
+\caption{Computer-assisted steps in the proof of Theorem~\ref{thm:E}}\label{tab:cert}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{4.6cm}rr}
+\toprule
+region & what is certified & leaf boxes & smallest bound\\
+\midrule
+limit family, all $S$ & $J_E^0(9.66;S)>0$ & 251 & $14.9$ (scaled)\\
+face $c=e=0$, $k=1$, $S\le1-10^{-8}$ & covariance & 4,914 & $4.7\times10^{-3}$\\
+$S\le0.5$, $c,e\le\frac12$, $k\le1.5$ & covariance & 2,652 & $1.2\times10^{-4}$\\
+$S\in[0.5,0.9]$, same & covariance & 5,344 & $8.2\times10^{-3}$\\
+$S\le0.9$, $e\ge10$ or $c\ge5$ & half-max & 447 & $8.1\times10^{-6}$\\
+$S\le0.9$, rest & Lemma~\ref{lem:Tk} & 65,240 & $7.5\times10^{-7}$\\
+$S\in[0.9,0.99]$ & half-max ($c\ge50$), Lemma~\ref{lem:Tk} & 26,171 & $3.8\times10^{-8}$\\
+$S\in[0.98995,1-5\cdot10^{-5}]$ & Lemma~\ref{lem:Tk}, four charts & 66,232 & $6.9\times10^{-8}$\\
+$1-S\le5.1\cdot10^{-5}$ & Theorem~\ref{thm:14a} (by hand) & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Coverage.} Table~\ref{tab:cert} lists the pieces. For $S\le0.9$, points with $c,e\le\frac12$ and $k\le1.5$ are handled by the covariance boxes and the path argument of Theorem~\ref{thm:E}(2); points with $e\ge10$ (in the variable $t=1/e\in[0,0.1]$, smooth up to $t=0$) or $c\ge5$ by the half-max test at the smallest $c$ and Lemma~\ref{lem:Cmono}; the rest of $c\le5$, $e\le10$ by Lemma~\ref{lem:Tk} at $k=1$ away from the face and at $k=1.5$ near it. For $S\in[0.9,0.99]$, the face itself is far enough above $B_t$ ($\theta_E(0.9,0,0,1)=11.70$) that Lemma~\ref{lem:Tk} at $k=1$ holds everywhere. For $S\in[0.98995,1-5\cdot10^{-5}]$ four charts cover $(c,e)\in[0,\infty)^2$: $(c,e)$ for $c,e\le2$; $(c,t)$ with $t=1/e$ for $e\ge2$; $(s,e)$ with $s=1/c$ for $c\ge2$; and $(m,r)$ with $m=1/c+1/e$, $r=(1/c)/m$ for both large, in which $G$ and $\mathcal D$, after positive factors, are smooth up to $m=0$. Points at $c=\infty$ or $e=\infty$ enter only as end points of enclosures. The smallest margins are absolute; near $S=1$ the weight carries $u^{-3}$ and the numbers are small without being small relative to the quantities they bound.
+
+\section{Code}\label{app:code}
+
+The code files and logs keep the names used while the results were developed. In them, ``Theorem~12'' is the part of Table~\ref{tab:cert} with $S\le0.9$ outside the covariance boxes, ``Theorem~13'' the row $S\in[0.9,0.99]$, ``Theorem~14a'' is Theorem~\ref{thm:14a} of this paper, and ``Theorem~14b'' the row $S\in[0.98995,1-5\cdot10^{-5}]$; ``Lemma~U'', ``Lemma~T'', ``Lemma~U$\frac12$'', ``Lemma~C'' and ``Lemma~A$'$'' are Lemmas~\ref{lem:U}, \ref{lem:Tk}, \ref{lem:half}, \ref{lem:Cmono} and~\ref{lem:Aprime}; the ``M$'$ boxes'' are the covariance rows of Table~\ref{tab:cert}; ``Lemma~(i)'' is Lemma~\ref{lem:L}, and ``Prop~X'' is Proposition~\ref{prop:X}.
+
+
+All files are in \texttt{code/}, and \texttt{code/README.md} gives the command, the output file and the run time of each program. The programs need Python~3.11 with NumPy~2.0 or later, SciPy, SymPy and mpmath.
+\begin{itemize}[leftmargin=*]
+\item Equilibrium and signs: \texttt{model3.py} (solver), \texttt{scan\_signs3.py} (Table~\ref{tab:signs}), \texttt{scan\_robust2.py} with \texttt{rdag2.py} (Table~\ref{tab:rdag}), \texttt{cex.py} and \texttt{dboundary.py} (Proposition~\ref{prop:N} and the search reported after it), \texttt{cexQ2.py} and \texttt{cex\_smalldelta.py} (Proposition~\ref{prop:N2}), \texttt{cexM.py} and \texttt{mechM.py} with \texttt{noM.py} and \texttt{noM2\_check.py} (Proposition~\ref{prop:Nprime}), \texttt{truecond.py} (the remark that ($R\rho$) is not necessary), \texttt{boundchain.py}, \texttt{thm\_delta.py} (checks of the bounds in Theorems~\ref{thm:C1} and~\ref{thm:Cd}).
+\item Section~\ref{sec:long}: \texttt{tm0\_cex.py} (with \texttt{tm\_hunt.py}), \texttt{tm0\_identity.py}, \texttt{tm5\_lim.py} (Table~\ref{tab:theta}), \texttt{tm5\_thr.py}, \texttt{tm5\_cmp.py} and \texttt{tm5\_cmp\_summary.py} (the evidence for Conjecture~\ref{conj:Theta}), \texttt{tm5\_delta.py}, \texttt{tm5\_solvercheck.py}, \texttt{tm6\_checks.py}, \texttt{tm7\_closedforms.py}, \texttt{tm7\_cert4.py} (Theorem~\ref{thm:four}), \texttt{tm8\_reduction.py}, \texttt{tm8\_fd.py}.
+\item Certificates: \texttt{tm7\_certE.py} (the bracket for $\ThE$), \texttt{tm9\_face.py}, \texttt{tm10\_box.py} and \texttt{tm10\_run.py} (covariance boxes), \texttt{tm12\_half.py}, \texttt{tm12\_tail2.py}, \texttt{tm13.py}, \texttt{tm14.py}, \texttt{tm14a.py}, with their logs (\texttt{*\_log.txt}); \texttt{ulp\_test.py} (the test of the library logarithm and exponential); \texttt{tm\_lemma\_i.py} and \texttt{tm\_lemma\_i\_bnb.py} (Lemma~\ref{lem:L}).
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,12 @@
+delta=1e-05: regime TM  b*=1.016228  (P+) True  (Delta rho) True  zM>=3^(-k/2) True  (Q2) False
+   step 8.0e-04: regimes TM TM  dEPi/dr=-7.6417e-08  dP_M/dr=-8.1076e-08  dEPi/dr/delta=-0.00764  dP_M/dr/delta=-0.00811
+   step 8.0e-05: regimes TM TM  dEPi/dr=-7.6409e-08  dP_M/dr=-8.1068e-08  dEPi/dr/delta=-0.00764  dP_M/dr/delta=-0.00811
+delta=1e-04: regime TM  b*=1.016234  (P+) True  (Delta rho) True  zM>=3^(-k/2) True  (Q2) False
+   step 8.0e-04: regimes TM TM  dEPi/dr=-7.6481e-07  dP_M/dr=-8.1138e-07  dEPi/dr/delta=-0.00765  dP_M/dr/delta=-0.00811
+   step 8.0e-05: regimes TM TM  dEPi/dr=-7.6473e-07  dP_M/dr=-8.1130e-07  dEPi/dr/delta=-0.00765  dP_M/dr/delta=-0.00811
+delta=1e-03: regime TM  b*=1.016292  (P+) True  (Delta rho) True  zM>=3^(-k/2) True  (Q2) False
+   step 8.0e-04: regimes TM TM  dEPi/dr=-7.7125e-06  dP_M/dr=-8.1764e-06  dEPi/dr/delta=-0.00771  dP_M/dr/delta=-0.00818
+   step 8.0e-05: regimes TM TM  dEPi/dr=-7.7118e-06  dP_M/dr=-8.1756e-06  dEPi/dr/delta=-0.00771  dP_M/dr/delta=-0.00818
+delta=1e-02: regime TM  b*=1.016891  (P+) True  (Delta rho) True  zM>=3^(-k/2) True  (Q2) False
+   step 8.0e-04: regimes TM TM  dEPi/dr=-8.4017e-05  dP_M/dr=-8.8434e-05  dEPi/dr/delta=-0.00840  dP_M/dr/delta=-0.00884
+   step 8.0e-05: regimes TM TM  dEPi/dr=-8.4008e-05  dP_M/dr=-8.8424e-05  dEPi/dr/delta=-0.00840  dP_M/dr/delta=-0.00884

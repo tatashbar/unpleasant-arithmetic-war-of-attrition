@@ -1,0 +1,13 @@
+theta_E(0.46) = 9.6632  (known 9.6632)
+theta_E(0.05) = 9.9449  (known 9.9450)
+theta_E(0.80) = 10.4148  (known 10.4150)
+S=0.01  norm Cov(b,G)=-0.0301  Cov(chi,G)=+0.0567  B=9.989
+S=0.05  norm Cov(b,G)=-0.0244  Cov(chi,G)=+0.0654  B=9.945
+S=0.10  norm Cov(b,G)=-0.0170  Cov(chi,G)=+0.0768  B=9.892
+S=0.20  norm Cov(b,G)=-0.0009  Cov(chi,G)=+0.1020  B=9.798
+S=0.46  norm Cov(b,G)=+0.0513  Cov(chi,G)=+0.1899  B=9.663
+zeros: 557
+  norm Cov(b,G): negative 57, min -0.0298
+  norm Cov(chi,G): negative 0, min +0.0570
+  norm Cov(K,G): negative 0, min +0.1468
+  norm Cov(psi,G): negative 0, min +0.0570

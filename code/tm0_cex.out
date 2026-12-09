@@ -1,0 +1,20 @@
+b*=4.818 bbar=4.98 bH=1.178 reg=TF/TF/TF dEPi=0.02516 dPM=0.01764
+b*=4.818 bbar=9.95 bH=1.974 reg=TF/TF/TF dEPi=0.01745 dPM=0.02183
+b*=4.818 bbar=24.88 bH=4.355 reg=TF/TF/TF dEPi=0.03373 dPM=0.05066
+b*=4.818 bbar=99.52 bH=16.247 reg=TM/TM/TM dEPi=0.00131 dPM=-1.52e-05
+---
+b*=4.737 bbar=5.14 bH=1.284 reg=TF/TF/TF dEPi=0.04491 dPM=0.03248
+b*=4.737 bbar=10.28 bH=2.265 reg=TF/TF/TF dEPi=0.04095 dPM=0.04709
+b*=4.737 bbar=25.70 bH=5.192 reg=TM/TM/TM dEPi=0.003219 dPM=-1.938e-05
+b*=4.737 bbar=102.81 bH=19.808 reg=TM/TM/TM dEPi=0.003219 dPM=-1.938e-05
+---
+b*=4.332 bbar=4.47 bH=0.722 reg=TF0/TF0/TF0 dEPi=0 dPM=0
+b*=4.332 bbar=8.94 bH=1.335 reg=TF/TF/TF dEPi=0.005794 dPM=0.003668
+b*=4.332 bbar=22.35 bH=3.172 reg=TF/TF/TF dEPi=0.005091 dPM=0.005068
+b*=4.332 bbar=89.39 bH=12.357 reg=TM/TM/TM dEPi=0.0002369 dPM=-8.278e-07
+---
+b*=5.259 bbar=5.62 bH=1.629 reg=TF/TF/TF dEPi=0.01455 dPM=0.01887
+b*=5.259 bbar=11.24 bH=2.845 reg=TF/TF/TF dEPi=0.02368 dPM=0.03923
+b*=5.259 bbar=28.10 bH=6.489 reg=TM/TM/TM dEPi=0.00169 dPM=-2.985e-05
+b*=5.259 bbar=112.42 bH=24.699 reg=TM/TM/TM dEPi=0.00169 dPM=-2.985e-05
+---

@@ -1,0 +1,6 @@
+(1) H not unimodal in 0 of 400 draws
+(2) dJ/dc at zeros: max rel. mismatch formula vs finite difference 1.1e-05; nonpositive: 0
+(3) e-step: draws with J_e<0 where J_0>=0: 0 of 200
+(4) S=0.05  E-threshold vs c: [np.float64(9.945), np.float64(9.951), np.float64(10.005), np.float64(10.548), np.float64(16.947)]  vs k: [np.float64(9.951), np.float64(10.065), np.float64(10.306), np.float64(10.86), np.float64(14.092)]  vs e: [np.float64(9.951), np.float64(10.0), np.float64(10.438), np.float64(14.482)]
+(4) S=0.46  E-threshold vs c: [np.float64(9.663), np.float64(9.67), np.float64(9.736), np.float64(10.407), np.float64(18.772)]  vs k: [np.float64(9.671), np.float64(9.959), np.float64(10.463), np.float64(11.446), np.float64(16.204)]  vs e: [np.float64(9.671), np.float64(9.719), np.float64(10.152), np.float64(14.141)]
+(4) S=0.80  E-threshold vs c: [np.float64(10.415), np.float64(10.426), np.float64(10.523), np.float64(11.523), np.float64(24.729)]  vs k: [np.float64(10.426), np.float64(11.066), np.float64(12.088), np.float64(13.898), np.float64(21.627)]  vs e: [np.float64(10.426), np.float64(10.478), np.float64(10.947), np.float64(15.205)]

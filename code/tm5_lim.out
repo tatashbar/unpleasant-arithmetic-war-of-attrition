@@ -1,0 +1,14 @@
+1e-06  thetaP=4.000001  thetaE=9.999999
+0.05  thetaP=4.029802  thetaE=9.944913
+0.1  thetaP=4.063316  thetaE=9.892448
+0.2  thetaP=4.144124  thetaE=9.797584
+0.3  thetaP=4.249367  thetaE=9.721246
+0.4  thetaP=4.389947  thetaE=9.672753
+0.45  thetaP=4.478703  thetaE=9.663485
+0.46  thetaP=4.498306  thetaE=9.663159
+0.5  thetaP=4.583915  thetaE=9.667874
+0.6  thetaP=4.863382  thetaE=9.735524
+0.7  thetaP=5.291680  thetaE=9.935255
+0.8  thetaP=6.016623  thetaE=10.414824
+0.9  thetaP=7.523200  thetaE=11.701692
+min thetaE at S=0.46078807389: 9.6631574286

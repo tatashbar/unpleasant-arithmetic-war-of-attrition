@@ -1,0 +1,2 @@
+Dp>0: 0  Y<Ylb: 0  Z>Zub: 0  min (Y-Z)/Y: 0.0007877968808942806
+draws checked: 2576  pass: 2576  fail: 0  not evaluated (non-finite values): 0  (draws evaluated in logs because e^{a+f} overflows: 192 )

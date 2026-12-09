@@ -1,0 +1,12 @@
+seed 659 C=-111.7  A2-A3=-0.2921  R'/alpha=1.719
+   zF=0.9788 reg=TFa dEPi/dr=-0.005885  eps=b*-b0=0.00833  prediction c_Pi zM e^a(b*) eps^2 C=-0.0127  ratio solver/prediction=0.4635
+   zF=0.9900 reg=TFa dEPi/dr=-0.001761  eps=b*-b0=0.00387  prediction c_Pi zM e^a(b*) eps^2 C=-0.002409  ratio solver/prediction=0.7309
+   zF=0.9990 reg=TFa dEPi/dr=-2.062e-05  eps=b*-b0=0.000382  prediction c_Pi zM e^a(b*) eps^2 C=-2.122e-05  ratio solver/prediction=0.9717
+   zF=0.9999 reg=TFa dEPi/dr=-2.09e-07  eps=b*-b0=3.81e-05  prediction c_Pi zM e^a(b*) eps^2 C=-2.095e-07  ratio solver/prediction=0.9977
+   sign flips at mu/Mbound = 0.168
+seed 336 C=-31.73  A2-A3=-0.2789  R'/alpha=1.715
+   zF=0.9617 reg=TFa dEPi/dr=-0.003681  eps=b*-b0=0.0256  prediction c_Pi zM e^a(b*) eps^2 C=-0.004836  ratio solver/prediction=0.7612
+   zF=0.9900 reg=TFa dEPi/dr=-0.0002459  eps=b*-b0=0.00633  prediction c_Pi zM e^a(b*) eps^2 C=-0.0002631  ratio solver/prediction=0.9345
+   zF=0.9990 reg=TFa dEPi/dr=-2.438e-06  eps=b*-b0=0.000623  prediction c_Pi zM e^a(b*) eps^2 C=-2.455e-06  ratio solver/prediction=0.9934
+   zF=0.9999 reg=TFa dEPi/dr=-2.435e-08  eps=b*-b0=6.22e-05  prediction c_Pi zM e^a(b*) eps^2 C=-2.438e-08  ratio solver/prediction=0.9987
+   sign flips at mu/Mbound = 0.247

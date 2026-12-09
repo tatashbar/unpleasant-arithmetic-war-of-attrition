@@ -1,0 +1,49 @@
+=== (a) TFa example, c_F = 0
+TFa (h=0.9, zM=0.001, zF=0.5): c_F=0  regime TFa  b*=1.149088  2S=1.4000  b0+(sqrt3-1)(b0-S)=1.219615
+   x(b0)=0.300000  sqrt(zF)/2=0.353553  k=10  3^(-k/2)=0.00411523  2^(-k)=0.000976562  (Q2) bound=0.114
+   hypotheses: (P+) True  d>=0,r>rbar>=g True  (Delta rho) True  (Q2) False  (Q) False  (M_1/2) True  range TM [zM>=3^(-k/2)] False  range TFa [x(b0)<=sqrt(zF)/2] True
+   step 7.0e-05: regimes at r-h, r+h ('TFa', 'TFa')  dEPi/dr=-0.00751098  dP_M/dr=-0.01354252
+   step 7.0e-06: regimes at r-h, r+h ('TFa', 'TFa')  dEPi/dr=-0.00751097  dP_M/dr=-0.01354250
+=== (b) TM example, c_F = 0
+TM (h=0.5, zM=0.9, zF=0.05): c_F=0  regime TM  b*=1.021256  2S=1.4000  b0+(sqrt3-1)(b0-S)=1.219615
+   x(b0)=0.300000  sqrt(zF)/2=0.111803  k=2  3^(-k/2)=0.333333  2^(-k)=0.25  (Q2) bound=0.114
+   hypotheses: (P+) True  d>=0,r>rbar>=g True  (Delta rho) True  (Q2) False  (Q) False  (M_1/2) True  range TM [zM>=3^(-k/2)] True  range TFa [x(b0)<=sqrt(zF)/2] False
+   step 7.0e-05: regimes at r-h, r+h ('TM', 'TM')  dEPi/dr=-0.00064257  dP_M/dr=-0.00053126
+   step 7.0e-06: regimes at r-h, r+h ('TM', 'TM')  dEPi/dr=-0.00064257  dP_M/dr=-0.00053126
+=== (c) both with c_F at the (Q2) bound, and at 0.1141
+TFa (h=0.9, zM=0.001, zF=0.5): c_F=0.114  regime TM  b*=1.116861  2S=1.4000  b0+(sqrt3-1)(b0-S)=1.219615
+   x(b0)=0.300000  sqrt(zF)/2=0.353553  k=10  3^(-k/2)=0.00411523  2^(-k)=0.000976562  (Q2) bound=0.114
+   hypotheses: (P+) True  d>=0,r>rbar>=g True  (Delta rho) True  (Q2) True  (Q) True  (M_1/2) True  range TM [zM>=3^(-k/2)] False  range TFa [x(b0)<=sqrt(zF)/2] True
+   step 7.0e-05: regimes at r-h, r+h ('TM', 'TM')  dEPi/dr=+2.43056132  dP_M/dr=+3.53809610
+   step 7.0e-06: regimes at r-h, r+h ('TM', 'TM')  dEPi/dr=+2.43056118  dP_M/dr=+3.53809587
+TM (h=0.5, zM=0.9, zF=0.05): c_F=0.114  regime TM  b*=1.007294  2S=1.4000  b0+(sqrt3-1)(b0-S)=1.219615
+   x(b0)=0.300000  sqrt(zF)/2=0.111803  k=2  3^(-k/2)=0.333333  2^(-k)=0.25  (Q2) bound=0.114
+   hypotheses: (P+) True  d>=0,r>rbar>=g True  (Delta rho) True  (Q2) True  (Q) True  (M_1/2) True  range TM [zM>=3^(-k/2)] True  range TFa [x(b0)<=sqrt(zF)/2] False
+   step 7.0e-05: regimes at r-h, r+h ('TM', 'TM')  dEPi/dr=+0.00088031  dP_M/dr=+0.00108194
+   step 7.0e-06: regimes at r-h, r+h ('TM', 'TM')  dEPi/dr=+0.00088031  dP_M/dr=+0.00108194
+TFa (h=0.9, zM=0.001, zF=0.5): c_F=0.1141  regime TM  b*=1.116779  2S=1.4000  b0+(sqrt3-1)(b0-S)=1.219615
+   x(b0)=0.300000  sqrt(zF)/2=0.353553  k=10  3^(-k/2)=0.00411523  2^(-k)=0.000976562  (Q2) bound=0.114
+   hypotheses: (P+) True  d>=0,r>rbar>=g True  (Delta rho) True  (Q2) True  (Q) True  (M_1/2) True  range TM [zM>=3^(-k/2)] False  range TFa [x(b0)<=sqrt(zF)/2] True
+   step 7.0e-05: regimes at r-h, r+h ('TM', 'TM')  dEPi/dr=+2.42953661  dP_M/dr=+3.53663577
+   step 7.0e-06: regimes at r-h, r+h ('TM', 'TM')  dEPi/dr=+2.42953647  dP_M/dr=+3.53663555
+TM (h=0.5, zM=0.9, zF=0.05): c_F=0.1141  regime TM  b*=1.007290  2S=1.4000  b0+(sqrt3-1)(b0-S)=1.219615
+   x(b0)=0.300000  sqrt(zF)/2=0.111803  k=2  3^(-k/2)=0.333333  2^(-k)=0.25  (Q2) bound=0.114
+   hypotheses: (P+) True  d>=0,r>rbar>=g True  (Delta rho) True  (Q2) True  (Q) True  (M_1/2) True  range TM [zM>=3^(-k/2)] True  range TFa [x(b0)<=sqrt(zF)/2] False
+   step 7.0e-05: regimes at r-h, r+h ('TM', 'TM')  dEPi/dr=+0.00088014  dP_M/dr=+0.00108170
+   step 7.0e-06: regimes at r-h, r+h ('TM', 'TM')  dEPi/dr=+0.00088014  dP_M/dr=+0.00108170
+=== (d) neighbouring TFa example zF = 0.9, at c_F = 0, at the (Q2) bound and at 0.1141
+TFa neighbour (h=0.9, zM=0.001, zF=0.9): c_F=0  regime TFa  b*=1.017069  2S=1.4000  b0+(sqrt3-1)(b0-S)=1.219615
+   x(b0)=0.300000  sqrt(zF)/2=0.474342  k=10  3^(-k/2)=0.00411523  2^(-k)=0.000976562  (Q2) bound=0.114
+   hypotheses: (P+) True  d>=0,r>rbar>=g True  (Delta rho) True  (Q2) False  (Q) False  (M_1/2) True  range TM [zM>=3^(-k/2)] False  range TFa [x(b0)<=sqrt(zF)/2] True
+   step 7.0e-05: regimes at r-h, r+h ('TFa', 'TFa')  dEPi/dr=-0.00003081  dP_M/dr=-0.00004370
+   step 7.0e-06: regimes at r-h, r+h ('TFa', 'TFa')  dEPi/dr=-0.00003081  dP_M/dr=-0.00004370
+TFa neighbour (h=0.9, zM=0.001, zF=0.9): c_F=0.114  regime TFa  b*=1.017069  2S=1.4000  b0+(sqrt3-1)(b0-S)=1.219615
+   x(b0)=0.300000  sqrt(zF)/2=0.474342  k=10  3^(-k/2)=0.00411523  2^(-k)=0.000976562  (Q2) bound=0.114
+   hypotheses: (P+) True  d>=0,r>rbar>=g True  (Delta rho) True  (Q2) True  (Q) True  (M_1/2) True  range TM [zM>=3^(-k/2)] False  range TFa [x(b0)<=sqrt(zF)/2] True
+   step 7.0e-05: regimes at r-h, r+h ('TFa', 'TFa')  dEPi/dr=+0.00048663  dP_M/dr=+0.00130078
+   step 7.0e-06: regimes at r-h, r+h ('TFa', 'TFa')  dEPi/dr=+0.00048662  dP_M/dr=+0.00130078
+TFa neighbour (h=0.9, zM=0.001, zF=0.9): c_F=0.1141  regime TFa  b*=1.017069  2S=1.4000  b0+(sqrt3-1)(b0-S)=1.219615
+   x(b0)=0.300000  sqrt(zF)/2=0.474342  k=10  3^(-k/2)=0.00411523  2^(-k)=0.000976562  (Q2) bound=0.114
+   hypotheses: (P+) True  d>=0,r>rbar>=g True  (Delta rho) True  (Q2) True  (Q) True  (M_1/2) True  range TM [zM>=3^(-k/2)] False  range TFa [x(b0)<=sqrt(zF)/2] True
+   step 7.0e-05: regimes at r-h, r+h ('TFa', 'TFa')  dEPi/dr=+0.00048735  dP_M/dr=+0.00130265
+   step 7.0e-06: regimes at r-h, r+h ('TFa', 'TFa')  dEPi/dr=+0.00048735  dP_M/dr=+0.00130264
