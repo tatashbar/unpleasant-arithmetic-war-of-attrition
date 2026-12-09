@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 9 December 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25007061 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25007062 .
+
 ## What this is
 
 A paper (`paper/cb_treasury_standoff.pdf`, with its LaTeX source) and the programs behind its computer-assisted
